@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ShiftLab · Hospital flow simulator</title>
+  <meta name="description" content="Replay a synthetic hospital shift. Move four extra staff across departments and see how queues change. A browser-based operations lab by Dr. Enosh A Paulson.">
+  <meta name="theme-color" content="#09121b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2358e6c4'/%3E%3Cpath d='M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z' fill='%2309121b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="floor.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap top">
+    <div class="brand"><svg viewBox="0 0 34 34" width="34" aria-hidden="true"><path d="M12 1h10v11h11v10H22v11H12V22H1V12h11Z" fill="currentColor"/><path d="M0 17h10l4-6 5 12 4-6h11" stroke="#0a141e" stroke-width="2.5" fill="none"/></svg>ShiftLab</div>
+    <span class="tagline">Hospital flow simulator</span>
+    <button id="guide" class="plain"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 17v-6m0-3V6"/></svg>How it works</button>
+    <button id="export"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export CSV</button>
+  </div></header>
+  <main class="wrap">
+    <section class="intro">
+      <div><div class="eyebrow">OPERATIONS SANDBOX</div><h1>Shift simulator</h1></div>
+      <div class="chooser"><label for="scenario">Scenario</label>
+        <select id="scenario"></select><button id="new" title="Sample a new day" aria-label="Sample a new day"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" stroke-linecap="round" d="M8 8h.01M12 12h.01M16 16h.01"/></svg>New day</button>
+      </div>
+    </section>
+    <div class="workspace">
+      <section class="panel floor">
+        <div class="map-heading"><h2>Hospital floor</h2><span id="status">Paused</span><span class="seed" id="seed"></span></div>
+        <div class="scene">
+          <svg viewBox="0 0 980 465" id="hospital" role="img" aria-label="Isometric cutaway of the four hospital departments. Queue counts appear beside each room."></svg>
+          <div id="labels"></div>
+        </div>
+        <div class="transport">
+          <button id="play" aria-label="Play shift"></button>
+          <output id="time" for="timeline"></output>
+          <div class="track">
+            <input id="timeline" aria-label="Time of day" type="range" min="0" max="720" value="260">
+            <div><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span></div>
+          </div>
+          <button id="speed" title="Change playback speed">1×</button>
+        </div>
+      </section>
+      <section class="panel plan">
+        <div class="row"><h2>Staffing plan</h2><button class="plain" id="reset"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 6M4 4v7h7"/></svg>Reset</button></div>
+        <p>Assign up to four extra staff for the full shift. Each change replays the same arrivals.</p>
+        <div class="row budget"><span id="available" aria-live="polite"></span><span id="bars"></span></div>
+        <div id="team"></div>
+        <button id="optimize"><svg viewBox="0 0 24 24"><path d="m3 18 12-12 3 3L6 21zM11 10l3 3M5 3v6M2 6h6m11 7v6m-3-3h6M20 1v4m-2-2h4"/></svg>Optimize staffing</button>
+        <div class="hint" id="hint" role="status">Compare 35 plans across 12 synthetic days.</div>
+      </section>
+    </div>
+    <div class="results">
+      <section class="panel trend">
+        <div class="row"><h2>Queue over time</h2><div class="legend"><span>Baseline</span><span>Your plan</span></div></div>
+        <svg id="chart" viewBox="0 0 640 168" role="img" aria-label="Patients waiting across all stations, baseline and planned"></svg>
+      </section>
+      <section class="panel impact">
+        <div class="row"><h2>Shift results</h2><span class="sub">08:00 – 20:00</span></div>
+        <table>
+          <thead><tr><th>Full day</th><th>Baseline</th><th>Your plan</th></tr></thead>
+          <tbody id="stats"></tbody>
+        </table>
+        <div id="saved" aria-live="polite"></div>
+      </section>
+    </div>
+    <footer><span>Synthetic data only · Educational simulation</span><a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/shiftlab">Dr. Enosh A Paulson</a></footer>
+  </main>
+  <dialog id="info">
+    <form method="dialog"><button aria-label="Close" class="plain">×</button></form>
+    <h2>Run a shift</h2>
+    <p>Pick a scenario and press play or drag the clock. Each room shows the number waiting, excluding people already being served. Amber marks queues of ten or more. The room illustrations show the layout. The counters and graph follow the simulation.</p>
+    <h3>Test a decision</h3>
+    <p>Add staff using the + buttons. The day restarts internally with the same arrivals and service times, keeping your clock in place. New day changes the random seed. Reset removes all extra staff.</p>
+    <h3>Read the results</h3>
+    <p>Arrivals pass through check-in, consultation, optional diagnostics and discharge. Each station serves its queue in arrival order. A staff member serves one person at a time. One hour of total wait could mean six people waiting ten minutes each.</p>
+    <p>The graph and results cover the entire shift, including waits by people still in the building at closing. Time after 20:00 is excluded. The dashed line shows the original team.</p>
+    <h3>How optimization works</h3>
+    <p>All 35 full allocations are tested on 12 other days of the same scenario. The planner minimizes total minutes spent in queues, breaking ties by completed visits. A different plan may win on the day you see.</p>
+    <p>All rates, staffing and service times are invented for this exercise. The model assumes equal priority, fixed roles and no breaks. It has no clinical or operational validation.</p>
+  </dialog>
+</body>
+</html>
