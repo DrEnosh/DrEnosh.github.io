@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10111c">
+<title>RingTrace · Claims investigation lab</title>
+<meta name="description" content="Can you find linked insurance claims with a limited review budget? Investigate a synthetic graph and score your selections.">
+<link rel="stylesheet" href="style.css">
+<script src="engine.js" defer></script><script src="app.js" defer></script>
+</head><body>
+<header><div class="wrap flex">
+ <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke="#b49aff" stroke-width="3"><circle cx="14" cy="14" r="11"/><circle cx="22" cy="22" r="11"/></g><circle cx="18" cy="18" r="3" fill="#fcad8b"/></svg>RingTrace</div>
+ <span class="tag">Claims investigation lab</span><button id="guide" class="flat">Field guide</button><button id="next">New batch</button>
+</div></header>
+<main class="wrap">
+ <section class="intro row">
+  <div><div class="kicker" id="batch"></div><h1>Find the hidden links</h1>
+  <p>Pick up to 10 of 40 synthetic claims for review. Some connections have ordinary explanations.</p></div>
+  <div class="actions flex"><button id="suggest">Auto-pick 10</button><button id="score" class="primary">Score review</button></div>
+ </section>
+ <div class="board">
+  <section class="panel graph">
+   <div class="row graphTitle"><h2>Claim network</h2><span id="summary"></span></div>
+   <div class="filters flex" id="filters"></div>
+   <div class="map"><svg viewBox="0 0 800 480" id="web" role="group" aria-label="Select a numbered claim to inspect its connections"></svg></div>
+   <div class="row graphFoot"><span>Each circle is a claim</span><span><i></i> Selected for review</span></div>
+  </section>
+  <section class="panel detail">
+   <div class="row"><label for="claim">INSPECT CLAIM</label><select id="claim" aria-label="Select claim"></select></div>
+   <div class="row money"><strong id="amount"></strong><b id="points"></b></div>
+   <p id="meta"></p>
+   <div id="evidence"></div>
+   <div class="row connected"><span>Direct links</span><b id="links"></b></div>
+   <div class="row connected"><span>Connected group</span><b id="group"></b></div>
+   <button id="add" class="primary"></button>
+  </section>
+ </div>
+ <section class="panel tray">
+  <div class="row"><h2>Review list <span id="count" aria-live="polite"></span></h2>
+   <div class="flex"><button id="clear" class="flat">Clear</button><button id="export">Export CSV</button></div>
+  </div>
+  <div id="queue"></div>
+ </section>
+ <section class="panel ledger">
+  <div class="row"><h2>All claims</h2><select id="sort" aria-label="Sort claims"><option value="score">Highest score</option><option value="value">Largest amount</option><option value="id">Claim number</option></select></div>
+  <div class="scroll"><table>
+   <thead><tr><th>Claim</th><th>Amount</th><th>Site</th><th>Receipt</th><th>Account</th><th>Device</th><th>Points</th><th>Review</th></tr></thead><tbody id="records"></tbody>
+  </table></div>
+ </section>
+</main>
+<footer class="wrap row"><span>Fictional exercise · No real claim decisions</span><a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/ringtrace">Source code · Dr. Enosh A Paulson</a></footer>
+<dialog id="info"><form method="dialog"><button>Close</button></form><h2>Field guide</h2>
+<p><strong>Your task</strong> is to find planted patterns in one fictional batch. Tap any circle or claim number. Neighbors with a matching token appear under each signal. A white outline marks the claim you are inspecting. Gold rings mark your review list. Gray nodes have 0 points, teal 1, purple 3–6 and coral 7–8.</p>
+<p><strong>Evidence.</strong> A shared receipt earns 4 points, a shared payout account 3 and a shared device 1. A signal counts once per claim regardless of how many matches it has. Switch signals off to see what changes. The network keeps its original layout for comparison.</p>
+<p><strong>Auto-pick</strong> replaces your list with up to ten positive scores. Ties use more distinct neighbors first, then smaller claim numbers. Scores describe overlaps and have no probability interpretation. Amounts and sites do not affect ranking.</p>
+<p><strong>Score review</strong> reveals the planted labels and ordinary explanations. A genuine overlap can be incidental. The artificial labels are only meaningful inside this exercise. A new batch resets the review and changes identifiers, values and some connections.</p>
+</dialog>
+<dialog id="report"><form method="dialog"><button>Close</button></form><h2>Review results</h2><div id="results"></div></dialog>
+</body></html>
