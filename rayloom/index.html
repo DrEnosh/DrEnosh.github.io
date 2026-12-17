@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rayloom · CT reconstruction lab</title>
+<meta name="description" content="Explore how parallel projections become a slice. An interactive CT reconstruction experiment with synthetic phantoms.">
+<link rel="stylesheet" href="style.css">
+<script src="engine.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap flex">
+ <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" id="logo" aria-hidden="true"></svg>Rayloom</div>
+ <span class="tag">Computed tomography lab</span>
+ <button id="guide">How it works</button>
+ <button id="save"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>Save PNG</button>
+</div></header>
+<main class="wrap">
+ <section class="intro">
+  <div><div class="kicker">IMAGING EXPERIMENT &nbsp; / &nbsp; 01</div>
+  <h1>From rays to a <em>slice.</em></h1></div>
+  <p>Rotate a virtual scanner around a synthetic object. Watch its projections build an image, one angle at a time.</p>
+ </section>
+ <section class="studio">
+  <div class="panels">
+   <article><h2><span>01</span> Phantom</h2><div class="frame">
+    <canvas id="object" aria-label="Synthetic reference image"></canvas>
+    <svg viewBox="0 0 200 200" id="rays" aria-hidden="true"></svg>
+    <b id="theta"></b>
+   </div></article>
+   <article><h2><span>02</span> Sinogram</h2><div class="frame">
+    <canvas id="sino" aria-label="Detector intensity by view angle"></canvas><i id="line"></i><div id="shade"></div>
+    <b id="views"></b>
+   </div></article>
+   <article><h2><span>03</span> Reconstruction<button id="diff" aria-pressed="false">Show error</button></h2>
+    <div class="frame"><canvas id="result" aria-label="Reconstructed slice"></canvas><b id="rmse"></b></div>
+   </article>
+  </div>
+  <div class="player flex">
+   <button id="play">Replay scan</button>
+   <input id="time" type="range" min="1" aria-label="Views reconstructed">
+   <output id="progress" for="time"></output>
+  </div>
+ </section>
+ <section class="controls">
+  <label>Test object<select id="model"><option value="atlas">Head phantom</option><option value="orbit">Detector ring</option><option value="resolution">Resolution target</option></select></label>
+  <label>Projection count<select id="count"><option>12</option><option>30</option><option selected>90</option><option>180</option><option>360</option></select></label>
+  <label>Reconstruction<select id="mode"><option value="ramp">Ram-Lak filter</option><option value="soft">Smoothed ramp</option><option value="plain">Unfiltered average</option></select></label>
+  <label>Detector noise<select id="noise"><option value="0">None</option><option value="0.003">Low</option><option value="0.012">Medium</option><option value="0.035">High</option></select></label>
+ </section>
+ <section class="tip flex"><strong>Try this</strong><p id="tip"></p><button id="reset">Reset settings</button></section>
+</main>
+<footer class="wrap flex"><span>Synthetic imaging only · No clinical use</span><a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/rayloom">Source code · Dr. Enosh A Paulson</a></footer>
+<dialog id="help"><form method="dialog"><button aria-label="Close">Close</button></form>
+<h2>Inside the scanner</h2>
+<p><strong>Phantom.</strong> Every shape has a known density. The parallel rays show the current view. The scanner calculates the integrated density along 192 paths at each angle.</p>
+<p><strong>Sinogram.</strong> Each row stores one projection. Detector position runs from left to right. Angle increases from top to bottom across half a rotation. Dimmed rows have yet to be reconstructed.</p>
+<p><strong>Backprojection.</strong> Each measured value is spread back along its ray. Simple averaging produces a blur. The ramp filter emphasizes edges before backprojection. Smoothing can reduce noise at the cost of detail.</p>
+<p><strong>RMSE.</strong> Root mean square error compares the raw reconstruction to the phantom across all pixels. Smaller is closer. Show error maps the absolute difference to orange, saturating at 0.4.</p>
+<p>This idealized math demonstration uses invented shapes, parallel rays and optional Gaussian noise. It does not accept scans or estimate radiation dose.</p>
+</dialog>
+</body></html>
