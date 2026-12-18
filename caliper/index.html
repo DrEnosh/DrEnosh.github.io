@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caliper · Probability audit</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script>
+</head><body>
+<header><div class="wrap row"><strong><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#344bd6"/><path d="M7 27 27 7M7 22Q14 28 17 16T27 11" stroke="white" stroke-width="2" fill="none"/></svg> Caliper</strong>
+<button id="guide">Method</button><button id="save">Export CSV</button></div></header>
+<main class="wrap">
+<div class="intro"><small>MODEL EVALUATION &nbsp; / &nbsp; SYNTHETIC APPOINTMENTS</small>
+<h1>Can you trust the probabilities?</h1>
+<p>Compare predicted no-shows with observed outcomes at two fictional clinics.</p></div>
+<section class="controls">
+<label>Calibration<select id="model"><option value="pooled">One pooled model</option><option value="local">One model per clinic</option><option value="raw">Original scores</option></select></label>
+<label>Audit group<select id="site"><option value="All">Both clinics</option><option>North</option><option>South</option></select></label>
+<label>Audit conditions<select id="shift"><option value="0">Stable demand</option><option value="0.8">More no-shows</option><option value="-0.8">Fewer no-shows</option></select></label>
+<button id="reset">Reset</button>
+</section>
+<div class="grid">
+<section class="card plot">
+<div class="row"><h2>Reliability curve</h2><span id="size"></span></div>
+<div class="legend"><span>Original</span><span>Selected</span><span>Perfect agreement</span></div>
+<svg id="graph" viewBox="0 0 580 365" role="img" aria-label="Observed no-show rate plotted against predicted probability"></svg>
+<div class="row"><h3>Inspect a probability band</h3><select id="band" aria-label="Probability band"></select></div>
+<p id="inspect" aria-live="polite"></p>
+</section>
+<aside>
+<section class="card metrics">
+<small>AUDIT RESULTS</small>
+<div class="row numbers"><div>Calibration error<strong id="ece"></strong></div><div>Brier score<strong id="brier"></strong></div></div>
+<p id="before"></p></section>
+<section class="card sites"><h2>Clinic breakdown</h2><p>Calibration error by group. Lower is better.</p>
+<div id="bars"></div><p id="note"></p></section></aside>
+</div>
+<footer class="row"><span>Educational simulation · Synthetic data only</span><a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/caliper">Code and tests</a></footer>
+</main>
+<dialog id="info"><form method="dialog"><button>Close</button></form><h2>Reading the audit</h2>
+<p>Each point represents a band of predicted probabilities. Points above the dashed diagonal indicate more no-shows than predicted. The area of each blue dot grows with the number of appointments.</p>
+<p>Expected calibration error (ECE) averages the absolute gap between the mean score and the observed rate across ten bands, weighted by group size. The Brier score averages squared prediction errors across individual appointments. Lower is better for both.</p>
+<p>A pooled logistic model or two clinic-specific models learn from 3,000 separate examples. The audit uses 2,400 other appointments. Changing demand changes only the simulated outcomes in the audit. The chart compares equal score ranges, whose members may change after calibration.</p>
+<p>These invented probabilities illustrate evaluation methods. They have no validation for scheduling decisions.</p></dialog>
+</body></html>
