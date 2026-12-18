@@ -75,3 +75,15 @@ test('optimizer and example numbers remain reproducible on the held-out day', ()
   assert.deepEqual([a.wait,a.done,a.peak],[20866,280,62]);
   assert.deepEqual([b.wait,b.done,b.peak],[7344,283,40]);
 });
+
+test('peak navigation resolves ties to the first matching minute', () => {
+  const {firstPeak} = require('./engine');
+  assert.equal(firstPeak(simulate([],zero)),0);
+  for (const plan of [zero, optimize('surge')]) {
+    const run=simulate(generate('surge',42),plan);
+    const t=firstPeak(run);
+    assert.equal(run.frames[t].waiting,run.peak);
+    assert.ok(run.frames.slice(0,t).every(f=>f.waiting<run.peak));
+  }
+  assert.throws(()=>firstPeak(simulate([],zero,false)),/recorded frames/);
+});

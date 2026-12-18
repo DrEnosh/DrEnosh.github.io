@@ -88,6 +88,11 @@ const ShiftLab = (() => {
     ranks.sort((a, b) => a.wait - b.wait || b.done - a.done);
     return ranks[0].extra;
   }
-  return { minutes, stations, base, budget, scenarios, generate, simulate, plans, optimize };
+  function firstPeak(run) {
+    const frame = run.frames.find(f => f.waiting === run.peak);
+    if (!frame) throw new Error('Peak lookup requires recorded frames');
+    return frame.t;
+  }
+  return { firstPeak, minutes, stations, base, budget, scenarios, generate, simulate, plans, optimize };
 })();
 if (typeof module !== 'undefined') module.exports = ShiftLab;

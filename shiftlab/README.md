@@ -14,6 +14,8 @@ Replay a 12-hour shift in an isometric hospital, move staff between four departm
 4. Switch to **Diagnostics rush**. Your plan carries over. Optimize again to see how the allocation changes.
 5. Export a CSV for a minute-by-minute audit. Choose **New day** to test the same allocation on different demand.
 
+Under **Queue over time**, use the slider or arrow keys to compare both queue counts at the same minute. **Baseline peak** and **Your peak** pause the replay at the first occurrence of the corresponding maximum. The two peaks can happen at different times.
+
 ## Reproducible example
 
 The planner selected one extra person at check-in, two in consultation and one at discharge for the morning surge. The table shows a synthetic day excluded from the search.

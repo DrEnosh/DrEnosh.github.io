@@ -48,7 +48,11 @@ function showTime(t) {
   time = t;
   $('time').textContent = clock(t);
   $('timeline').value = t;
-  $('timeline').setAttribute('aria-valuetext', clock(t));
+  const summary = clock(t) + ' · Waiting now · Baseline ' + baseline.frames[t].waiting +
+    ' · Your plan ' + run.frames[t].waiting;
+  $('comparison').textContent = summary;
+  $('inspectTime').value = t;
+  for (const id of ['timeline', 'inspectTime']) $(id).setAttribute('aria-valuetext', summary);
   run.frames[t].queues.forEach((n, i) => {
     $('queue'+i).textContent = n;
     $('pin'+i).classList.toggle('hot', n >= 10);
@@ -134,12 +138,17 @@ $('speed').onclick = () => {
   $('speed').textContent = speed + '×';
   if (playing) setPlayback(true);
 };
-$('timeline').oninput = e => { setPlayback(false); showTime(Number(e.target.value)); };
+function seek(t) {
+  setPlayback(false);
+  showTime(t);
+}
+$('timeline').oninput = $('inspectTime').oninput = e => seek(Number(e.target.value));
+$('basePeak').onclick = () => seek(ShiftLab.firstPeak(baseline));
+$('planPeak').onclick = () => seek(ShiftLab.firstPeak(run));
 $('chart').onclick = e => {
   const rect = $('chart').getBoundingClientRect();
   const x = (e.clientX - rect.left) / rect.width * 640;
-  setPlayback(false);
-  showTime(Math.min(minutes, Math.max(0, Math.round((x - 36) / 582 * minutes))));
+  seek(Math.min(minutes, Math.max(0, Math.round((x - 36) / 582 * minutes))));
 };
 $('guide').onclick = () => { setPlayback(false); $('info').showModal(); };
 $('export').onclick = () => {

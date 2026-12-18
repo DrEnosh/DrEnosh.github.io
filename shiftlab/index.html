@@ -55,7 +55,12 @@
     <div class="results">
       <section class="panel trend">
         <div class="row"><h2>Queue over time</h2><div class="legend"><span>Baseline</span><span>Your plan</span></div></div>
-        <svg id="chart" viewBox="0 0 640 168" role="img" aria-label="Patients waiting across all stations, baseline and planned"></svg>
+        <svg id="chart" viewBox="0 0 640 168" role="img" aria-label="Patients waiting across all stations, baseline and planned" aria-describedby="comparison"></svg>
+        <div class="inspect">
+          <label for="inspectTime" id="comparison"></label>
+          <input type="range" id="inspectTime" min="0" max="720" aria-label="Inspect queues by minute">
+          <div class="row"><button id="basePeak">Baseline peak</button><button id="planPeak">Your peak</button></div>
+        </div>
       </section>
       <section class="panel impact">
         <div class="row"><h2>Shift results</h2><span class="sub">08:00 – 20:00</span></div>
