@@ -1,5 +1,5 @@
 'use strict';
-const {batch,signals,keys,limit,analyze,suggest,evaluate}=Trace;
+const {batch,signals,keys,limit,analyze,suggest,compareReview}=Trace;
 const $=id=>document.getElementById(id);
 const money=value=>'₹'+value.toLocaleString('en-IN');
 const percent=value=>Math.round(value*100)+'%';
@@ -134,15 +134,25 @@ function load(){
   refresh();
 }
 function showResults(){
-  const {tp,fp,fn,precision,recall}=evaluate(records,selected);
+  const {reviewer,automatic,available}=compareReview(records,graph,selected);
+  const {tp,fp,fn,precision,recall}=reviewer;
+  const comparison=automatic ? `<section class="comparison" aria-label="Equal review budgets">
+    <h3>Same review budget · ${selected.size} selected</h3>
+    <table><thead><tr><th>List</th><th>Found</th><th>Precision</th><th>Recall</th></tr></thead>
+    <tbody>${[['Yours',reviewer],['Auto',automatic]].map(([label,score])=>
+      `<tr><th scope="row">${label}</th><td>${score.tp}</td><td>${percent(score.precision)}</td><td>${percent(score.recall)}</td></tr>`
+    ).join('')}</tbody></table>
+    <p>Auto uses the highest scores under the current signal settings.</p>
+  </section>` : `<p>Only ${available} claims have a positive score with these signals. An equal-size comparison needs ${selected.size}.</p>`;
   const summary=`<div class="metrics"><div><strong>${percent(precision)}</strong>Precision</div><div><strong>${percent(recall)}</strong>Recall</div></div>
     <p>${tp} of ${tp+fn} planted claims found. Your list includes ${fp} ordinary claim${fp===1?'':'s'}. The review budget is ${limit}, so even a perfect shortlist misses at least one.</p>`;
   const exceptions=records.map((r,i)=>{
     if(r.positive===selected.has(i))return '';
     return `<div class="outcome"><b>#${r.id} · ${r.positive?'Missed':'False positive'}</b><p>${r.explanation}</p></div>`;
   }).join('');
-  $('results').innerHTML=summary+exceptions+'<p>These labels were planted for practice. Shared tokens alone cannot establish fraud.</p>';
+  $('results').innerHTML=summary+comparison+exceptions+'<p>These labels were planted for practice. Shared tokens alone cannot establish fraud.</p>';
   $('report').showModal();
+  $('report').scrollTop=0;
 }
 function download(){
   const csv=[['batch','synthetic_id','amount_inr','day','provider',...keys,'enabled_signals','points','direct_links','group_size','review']];

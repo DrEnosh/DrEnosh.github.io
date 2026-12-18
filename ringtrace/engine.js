@@ -112,6 +112,15 @@ const Trace = (() => {
     const fp=selected.size-tp, fn=total-tp;
     return {tp,fp,fn,tn:records.length-total-fp,precision:selected.size?tp/selected.size:0,recall:total?tp/total:0};
   }
-  return {batch,signals,keys,limit,analyze,suggest,evaluate};
+  // Hold the enabled signals and review budget fixed. Do not fill with zero scores.
+  function compareReview(records, graph, selected) {
+    const ranked = suggest(graph).slice(0, selected.size);
+    return {
+      reviewer: evaluate(records, selected),
+      automatic: ranked.length === selected.size ? evaluate(records, new Set(ranked)) : null,
+      available: ranked.length
+    };
+  }
+  return {batch,signals,keys,limit,analyze,suggest,evaluate,compareReview};
 })();
 if(typeof module!=='undefined') module.exports=Trace;

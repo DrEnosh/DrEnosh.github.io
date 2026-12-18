@@ -1,25 +1,46 @@
-# Dr. Enosh A Paulson | Portfolio
+# Dr. Enosh A Paulson · Healthcare AI portfolio
 
-Personal portfolio site: https://drenosh.github.io
+[Open the portfolio](https://drenosh.github.io/) · [GitHub profile](https://github.com/DrEnosh) · [LinkedIn](https://www.linkedin.com/in/dr-enosh/)
 
-I'm a dentist building healthcare AI. The site walks through my background and the projects I've built: dental imaging, hospital admission forecasting, segmentation and AI governance.
+I build interactive experiments in healthcare operations, medical imaging and AI evaluation. The demos below use synthetic data and run locally in your browser.
 
-## Sections
+## Interactive projects
 
-About, Journey, Practice, Play (interactive demos), Work, Wins, Background, Credentials and Contact.
+| Project | Experiment | Source and tests |
+| --- | --- | --- |
+| [RingTrace](https://drenosh.github.io/ringtrace/) | Investigate a network of 40 insurance claims. Compare the precision and recall of a ten-claim shortlist with the automatic ranking. | [Graph analysis](ringtrace/) |
+| [ShiftLab](https://drenosh.github.io/shiftlab/) | Distribute four extra staff across a hospital and compare the queues with a baseline shift. | [Simulation and optimization](shiftlab/) |
+| [Rayloom](https://drenosh.github.io/rayloom/) | Reconstruct an image from parallel projections, then inspect the effect of noise and filtering. | [CT reconstruction](rayloom/) |
 
-## How it's built
+## Related repositories
 
-A single static `index.html` with inline styles and scripts. There is no build step and no dependencies. To preview it, open `index.html` in a browser.
+- [ClinEval AI](https://github.com/DrEnosh/clineval-ai) evaluates clinical summaries for errors such as omitted negation and changed values.
+- [PanoSlice](https://github.com/DrEnosh/panoslice) links a panoramic dental image to an estimated jaw model. [Open the viewer](https://drenosh.github.io/panoslice/).
+- [DentoRoute](https://github.com/DrEnosh/dentoroute) explores referral routing under uncertainty with synthetic dental cases.
+- [Hospital Admission Forecasting](https://github.com/DrEnosh/hospital-admission-forecasting) compares six methods for predicting admissions across synthetic hospitals.
 
-| File | Purpose |
-| --- | --- |
-| `index.html` | The whole site |
-| `og.png` | Social share image |
-| `robots.txt`, `sitemap.xml` | Search engine files |
+## Run locally
 
-It is hosted on GitHub Pages from the `main` branch.
+The homepage and demos are static. From the repository root, start a local server with Python 3.
 
-## Contact
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
 
-[LinkedIn](https://linkedin.com/in/dr-enosh) · [GitHub](https://github.com/DrEnosh) · enosh729@gmail.com
+Open [the homepage](http://127.0.0.1:8000/) or visit a demo at its folder path, such as [RingTrace](http://127.0.0.1:8000/ringtrace/).
+
+### Run the tests
+
+Use Node.js 20 or newer. The demo engines use the built-in test runner.
+
+```sh
+node --test shiftlab/engine.test.js rayloom/engine.test.js ringtrace/engine.test.js
+```
+
+## Repository layout
+
+The root `index.html` contains the portfolio, its styles and its scripts. Each interactive project has a separate folder with an entry page, a computational engine, tests and a README. GitHub Pages serves the site from `main`.
+
+The experiments are educational prototypes with no clinical, insurance or operational validation.
+
+[Contact by email](mailto:enosh729@gmail.com)

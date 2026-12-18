@@ -57,3 +57,21 @@ test('all signal combinations agree with direct pair comparisons across 50 batch
     }
   }
 });
+
+test('review comparisons match the shortlist length without changing manual picks',()=>{
+  const {compareReview}=require('./engine');
+  const records=batch(1), graph=analyze(records);
+  const selected=new Set([0,1,2]);
+  const result=compareReview(records,graph,selected);
+  assert.deepEqual(result.automatic,evaluate(records,new Set(suggest(graph).slice(0,3))));
+  assert.equal(result.reviewer.tp+result.reviewer.fp,3);
+  assert.deepEqual([...selected],[0,1,2]);
+});
+
+test('comparison is unavailable when filters leave too few eligible claims',()=>{
+  const {compareReview}=require('./engine');
+  const records=batch(1), graph=analyze(records,[]);
+  const result=compareReview(records,graph,new Set([0]));
+  assert.equal(result.available,0);
+  assert.equal(result.automatic,null);
+});

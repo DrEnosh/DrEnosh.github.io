@@ -31,3 +31,5 @@ RMSE includes all pixels before display clipping. Gray values saturate at 1. The
 Open `index.html` directly or serve the folder with any static server. Run `node --test engine.test.js` with Node 20 or newer. The tests cover chord lengths, area conservation, deterministic noise, rewind and reconstruction quality.
 
 [Dr. Enosh A Paulson](https://github.com/DrEnosh)
+
+[Browse the project directory](../README.md#interactive-projects)

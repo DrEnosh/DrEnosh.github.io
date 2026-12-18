@@ -59,3 +59,5 @@ node --test engine.test.js
 All rates and service assumptions are invented. Each staff slot is a single server assigned to a fixed role for the entire shift. The model omits acuity, clinical priority, staff breaks, skill constraints, travel times, equipment capacity and abandonment. The objective treats each waiting minute equally. This educational prototype has no clinical or operational validation.
 
 Built by [Dr. Enosh A Paulson](https://github.com/DrEnosh).
+
+[Browse the project directory](../README.md#interactive-projects)

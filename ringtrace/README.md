@@ -8,8 +8,9 @@ You can review ten claims. Eleven of the forty fictional records belong to plant
 
 1. Select a circle to inspect a claim. The three token rows link to its direct neighbors. Two claims in the same group can be connected through other claims without a direct match.
 2. Select **Auto-pick 10** and **Score review**. In batch 001 the default ranking finds nine planted claims and includes one ordinary claim. Precision is 9/10 and recall is 9/11.
-3. Switch off the device signal. The map holds positions fixed and rebuilds edges, components and scores. Your existing shortlist stays intact until you edit it or run Auto-pick again.
-4. Compare the new list. Export a CSV containing all 40 records, the enabled signals, direct neighbor counts, group sizes, scores and review selections. **New batch** resets selections and enables all signals.
+3. Try your own shorter list. **Score review** compares it with the same number of top-ranked claims under your current signal settings. If too few claims have positive scores, the app explains why a comparison would be misleading.
+4. Switch off the device signal. The map holds positions fixed and rebuilds edges, components and scores. Your existing shortlist stays intact until you edit it or run Auto-pick again.
+5. Compare the new list. Export a CSV containing all 40 records, the enabled signals, direct neighbor counts, group sizes, scores and review selections. **New batch** resets selections and enables all signals.
 
 ## How the graph works
 
@@ -34,3 +35,5 @@ Open `index.html` directly in a browser. No build or service is needed. Run `nod
 Tests check the example metrics, duplicate signals, transitive groups and independence from hidden labels. They also compare the indexed algorithm with a direct pairwise search for all eight signal combinations across 50 generated batches.
 
 [Dr. Enosh A Paulson](https://github.com/DrEnosh)
+
+[Browse the project directory](../README.md#interactive-projects)

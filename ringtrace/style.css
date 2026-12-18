@@ -125,3 +125,14 @@ header button,.filters label{font-size:11px}
 #summary{font-size:10px}
 .graphFoot{font-size:10px}
 }
+.comparison{margin-block:18px;padding:14px;border:1px solid var(--line);border-radius:12px}
+.comparison h3{margin:0 0 7px;font-size:15px}
+.comparison th,.comparison td{position:static;padding:8px 3px;text-align:right}
+.comparison tr>:first-child{text-align:left}
+.comparison tbody th{color:var(--ink)}
+.comparison p{font-size:13px;margin-top:10px}
+@media(max-width:450px){
+  #report{padding:16px}
+  .comparison{padding:9px}
+  .comparison th,.comparison td{font-size:12px}
+}
