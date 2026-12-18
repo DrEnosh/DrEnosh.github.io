@@ -9,6 +9,7 @@ I build interactive experiments in healthcare operations, medical imaging and AI
 | Project | Experiment | Source and tests |
 | --- | --- | --- |
 | [Caliper](https://drenosh.github.io/caliper/) | Audit predicted appointment no-shows and uncover errors hidden by pooling two clinics. | [Probability calibration](caliper/) |
+| [RelayRun](https://drenosh.github.io/relayrun/) | Route a courier to six clinics under bridge closures and delivery deadlines. | [Shortest paths and optimization](relayrun/) |
 | [RingTrace](https://drenosh.github.io/ringtrace/) | Investigate a network of 40 insurance claims. Compare the precision and recall of a ten-claim shortlist with the automatic ranking. | [Graph analysis](ringtrace/) |
 | [ShiftLab](https://drenosh.github.io/shiftlab/) | Distribute four extra staff across a hospital and compare the queues with a baseline shift. | [Simulation and optimization](shiftlab/) |
 | [Rayloom](https://drenosh.github.io/rayloom/) | Reconstruct an image from parallel projections, then inspect the effect of noise and filtering. | [CT reconstruction](rayloom/) |
@@ -35,7 +36,7 @@ Open [the homepage](http://127.0.0.1:8000/) or visit a demo at its folder path, 
 Use Node.js 20 or newer. The demo engines use the built-in test runner.
 
 ```sh
-node --test shiftlab/engine.test.js rayloom/engine.test.js ringtrace/engine.test.js caliper/engine.test.js
+node --test shiftlab/engine.test.js rayloom/engine.test.js ringtrace/engine.test.js relayrun/engine.test.js caliper/engine.test.js
 ```
 
 ## Repository layout

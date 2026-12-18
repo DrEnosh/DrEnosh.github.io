@@ -1,0 +1,41 @@
+<!doctype html><html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RelayRun · Clinic courier planner</title>
+<link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="wrap row">
+<div class="logo"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#c6ef83"/><path d="M8 13h21l-6-6M30 25H9l6 6" stroke="#143d36" fill="none" stroke-width="3" stroke-linejoin="round"/></svg>RelayRun</div>
+<span class="tag">Clinic logistics simulator</span>
+<button id="help">How to play</button><button id="reset">Reset</button>
+</div></header>
+<main class="wrap">
+<div class="intro"><div class="overline">COURIER DISPATCH &nbsp; / &nbsp; RIVER DISTRICT</div><h1>Six stops before the cutoff</h1>
+<p>Deliver clinic supplies on time. Reorder the stops or let the solver check all 720 routes.</p></div>
+<div class="controls">
+<label>Bridge closure<select id="closure"><option value="none">All open</option><option value="north">North bridge</option><option value="central">Central bridge</option><option value="south">South bridge</option></select></label>
+<label>Traffic<select id="traffic"><option value="normal">Normal</option><option value="rush">Rush hour</option></select></label>
+<label>Leave depot<select id="delay"><option value="0">09:00</option><option value="5">09:05</option><option value="10">09:10</option><option value="15">09:15</option></select></label>
+<button id="near">Nearest first</button><button id="solve">Optimize route</button>
+</div>
+<div class="layout">
+<section class="panel city">
+<div class="row strip" id="metrics" aria-live="polite"></div>
+<svg viewBox="0 0 820 535" id="map" role="img" aria-label="District map with numbered clinic stops and a route returning to the depot"></svg>
+<div class="row caption"><span><i></i> On time</span><span><i></i> Late</span><span>Dashed return</span><button id="all">Full route</button></div>
+</section>
+<section class="panel manifest">
+<div class="row"><h2>Delivery order</h2><span id="mode"></span></div>
+<p>Tap a stop to trace its incoming leg. Use the arrows to change the order.</p>
+<div id="stops"></div>
+<div class="row return"><strong>Back at depot</strong><b id="end"></b></div>
+</section></div>
+<section class="panel compare"><h2>Route comparison</h2>
+<table><thead><tr><th>Plan</th><th>On time</th><th>Total lateness</th><th>Duration</th></tr></thead><tbody id="scores"></tbody></table>
+<p id="detail"></p></section>
+<footer class="row"><span>Fictional map · Educational use only</span><a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/relayrun">Algorithm and tests</a></footer>
+</main>
+<dialog id="guide"><form method="dialog"><button>Close</button></form><h2>Dispatch rules</h2>
+<p>The depot sends one courier to six clinics. Each delivery must arrive by its listed deadline. Unloading takes three minutes after arrival, even at the last stop.</p>
+<p>The planner finds the fastest road path between stops. Passing another clinic en route does not count as a delivery. Closing a bridge removes that crossing in both directions. Rush hour adds three minutes on marked central roads.</p>
+<p>Nearest first picks the closest unvisited clinic by travel time. Optimize checks every ordering. It minimizes missed deadlines first, then total minutes late, then return time. Changing traffic or departure preserves the visit order so you can test it again.</p>
+<p>The fictional times are fixed for each scenario. This simulation omits vehicle capacity, real geography, priorities and traffic changes during a journey.</p>
+</dialog></body></html>
