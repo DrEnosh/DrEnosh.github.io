@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PulsePatch · Wearable signal lab</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script>
+</head><body>
+<header><div class="wrap row">
+ <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#9ef4db"/><path d="M5 21h6l3-12 6 19 4-13 2 6h5" stroke="#0a1926" stroke-width="2.6" stroke-linejoin="round" fill="none"/></svg>PulsePatch</div>
+ <button id="help">How it works</button><button id="reset">Reset</button>
+</div></header>
+<main class="wrap">
+ <div class="intro">
+ <small>WEARABLE SIGNAL LAB &nbsp; / &nbsp; 50 HZ</small>
+ <h1>Find the pulse in the noise</h1>
+ <p>Test a peak detector on a 24-second synthetic recording. Compare smoothing alone with motion cancellation.</p>
+ </div>
+ <div class="layout">
+ <section class="card scope">
+  <div class="row heading"><h2>Signal explorer</h2><button id="next">Next error</button></div>
+  <svg id="plot" role="img" aria-label="Synthetic optical input, motion reference and processed signal with detected peaks"></svg>
+  <div class="row legend"><span>Matched</span><span>Extra peak</span><span>Missed</span><span>Threshold</span></div>
+  <div class="row time"><output id="time"></output><select id="span" aria-label="Window length"><option value="4">4 seconds</option><option value="8" selected>8 seconds</option><option value="24">Full trace</option></select></div>
+  <input type="range" id="start" min="0" max="16" step="0.1" value="6" aria-label="Window start in seconds">
+  <p id="window" role="status"></p>
+ </section>
+ <aside class="card">
+  <h2>Detector settings</h2>
+  <label for="method">Signal processing</label>
+  <select id="method"><option value="basic">Smoothing only</option><option value="cancel">Motion cancellation</option></select>
+  <label for="rate">Generator rate <output id="bpm"></output></label>
+  <input type="range" min="60" max="120" step="1" value="78" id="rate">
+  <label for="motion">Movement strength <output id="strength"></output></label>
+  <input type="range" min="0" max="1.5" step="0.05" value="1" id="motion">
+  <label for="threshold">Peak threshold <output id="level"></output></label>
+  <input type="range" min="0.1" max="0.9" step="0.01" value="0.36" id="threshold">
+  <div class="tip"><strong>Try this</strong><p id="tip"></p></div>
+ </aside></div>
+ <section class="card results">
+  <div class="row"><h2>Full recording</h2><button id="download">Export events</button></div>
+  <table><thead><tr><th>Method</th><th>Matched</th><th>Extra</th><th>Missed</th><th>F1</th></tr></thead><tbody id="scores"></tbody></table>
+  <p id="total"></p>
+ </section>
+ <footer class="row"><span>Synthetic signals only · No medical use</span><a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/pulsepatch">Source and tests</a></footer>
+</main>
+<dialog id="guide"><form method="dialog"><button>Close</button></form><h2>Reading the trace</h2>
+<p>The generator adds drift, motion and sensor noise to invented pulses. Movement is strongest at 6–12 and 17–21 seconds. A separate disturbance at 10.82 seconds appears only in the optical channel.</p>
+<p>Both methods subtract a moving baseline and smooth the result. Motion cancellation also fits current and delayed motion readings to the optical signal, then subtracts the fitted interference.</p>
+<p>A local maximum must reach the threshold. Within 0.30 seconds the stronger candidate wins. A match requires a reference beat within 0.10 seconds, with each beat counted once.</p>
+<p>F1 is twice the matches divided by the total number of reference and detected events. The score covers all 24 seconds. Changing the viewing window only changes the plot. The three traces use separate vertical scales in arbitrary units.</p>
+<p>This simulator illustrates signal processing. It does not measure a real pulse or support diagnosis.</p></dialog>
+</body></html>

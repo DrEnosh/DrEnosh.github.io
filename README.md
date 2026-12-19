@@ -8,6 +8,7 @@ I build interactive experiments in healthcare operations, medical imaging and AI
 
 | Project | Experiment | Source and tests |
 | --- | --- | --- |
+| [PulsePatch](https://drenosh.github.io/pulsepatch/) | Compare filtering methods on a wearable signal and inspect errors caused by motion. | [Signal processing](pulsepatch/) |
 | [VeilGrid](https://drenosh.github.io/veilgrid/) | Group synthetic visits and see how much detail survives a minimum group size. | [k-anonymity and optimization](veilgrid/) |
 | [Caliper](https://drenosh.github.io/caliper/) | Audit predicted appointment no-shows and uncover errors hidden by pooling two clinics. | [Probability calibration](caliper/) |
 | [RelayRun](https://drenosh.github.io/relayrun/) | Route a courier to six clinics under bridge closures and delivery deadlines. | [Shortest paths and optimization](relayrun/) |
