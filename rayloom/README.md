@@ -4,6 +4,10 @@
 
 Reconstruct a 192 × 192 synthetic slice in the browser. Each of the three invented test objects is a collection of ellipses with known densities. All images are calculated locally. No scans are uploaded and no data files are required.
 
+## Comparing filters at the same angle
+
+Pause the scan or use the timeline. **Compare filters** pauses playback and reports all three RMSE values at that exact view, including the same detector noise. Changing **Reconstruction** keeps the current view. Changing the object, view count or noise starts a new experiment at the full scan. Moving the timeline clears the old comparison.
+
 ## Experiments
 
 - Select 12 views and press **Replay scan** to see how sparse angles produce streaks. Increase to 180 views and compare the error map.

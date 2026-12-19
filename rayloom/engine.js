@@ -119,6 +119,12 @@ const Tomography = (() => {
     for(let i=0;i<a.length;i++) mse+=(a[i]-b[i])**2;
     return Math.sqrt(mse/a.length);
   }
-  return {models,reference,project,filter,scanner,error};
+  // Use the same acquired rows, noise realization and angular prefix for all modes.
+  function compareFilters(rows, truth, views) {
+    return ['ramp','soft','plain'].map(mode => ({
+      mode, rmse:error(truth,scanner(rows,mode)(views))
+    }));
+  }
+  return {models,reference,project,filter,scanner,error,compareFilters};
 })();
 if(typeof module!=='undefined') module.exports=Tomography;

@@ -47,6 +47,10 @@
   <label>Reconstruction<select id="mode"><option value="ramp">Ram-Lak filter</option><option value="soft">Smoothed ramp</option><option value="plain">Unfiltered average</option></select></label>
   <label>Detector noise<select id="noise"><option value="0">None</option><option value="0.003">Low</option><option value="0.012">Medium</option><option value="0.035">High</option></select></label>
  </section>
+ <section class="comparison">
+  <button id="compare">Compare filters</button>
+  <div id="match" role="status">Pause at any view to compare all three filters using identical projections.</div>
+ </section>
  <section class="tip flex"><strong>Try this</strong><p id="tip"></p><button id="reset">Reset settings</button></section>
 </main>
 <footer class="wrap flex"><span>Synthetic imaging only · No clinical use</span><a href="https://github.com/DrEnosh/DrEnosh.github.io#interactive-projects">All projects</a><a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/rayloom">Source code · Dr. Enosh A Paulson</a></footer>

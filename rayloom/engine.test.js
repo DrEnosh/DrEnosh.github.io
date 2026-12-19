@@ -37,3 +37,16 @@ test('noise is repeatable, changes the signal and can be smoothed',()=>{
   const ref=reference(disk,96);
   assert.ok(error(ref,scanner(a,'soft')(90))<error(ref,scanner(a,'ramp')(90)));
 });
+
+test('comparison preserves a noisy partial scan and matches each individual filter',()=>{
+  const {compareFilters}=require('./engine');
+  const rows=project(models.atlas,64,30,.012);
+  const copy=rows.map(row=>row.slice());
+  const ref=reference(models.atlas,64);
+  for(const views of [1,13,30]){
+    const results=compareFilters(rows,ref,views);
+    assert.deepEqual(results.map(r=>r.mode),['ramp','soft','plain']);
+    for(const r of results)assert.equal(r.rmse,error(ref,scanner(rows,r.mode)(views)));
+  }
+  assert.deepEqual(rows,copy);
+});

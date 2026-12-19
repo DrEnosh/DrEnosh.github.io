@@ -23,6 +23,7 @@ function paint(canvas,data,height,palette) {
 }
 
 function update(t) {
+  if (t!==frame) $('match').textContent='Compare all three filters at view '+t+' of '+count+'.';
   frame=t;
   const pixels=render(t), deg=(t-1)*180/count;
   $('theta').textContent=Number(deg.toFixed(2))+'°';
@@ -63,6 +64,7 @@ function compute() {
     noise>0?'Compare the smoothed ramp with Ram-Lak. Watch the noise and fine detail change together.':
     count<=30?'Look for streaks between bright regions. Increase the projection count to 180 and compare the error.':
     'Drop the projection count to 12, then select Show error to see where the slice loses detail.';
+  frame=null;
   update(count);
 }
 $('play').onclick=()=>{
@@ -106,4 +108,17 @@ $('save').onclick=()=>{
   link.href=sheet.toDataURL();link.click();
 };
 for(const el of document.querySelectorAll('select')) el.onchange=compute;
+$('mode').onchange=()=>{
+  pause();
+  render=scanner(rows,$('mode').value);
+  update(frame);
+  $('tip').textContent='Switch filters at the same angle, then compare their errors.';
+};
+$('compare').onclick=()=>{
+  pause();
+  const scores=Tomography.compareFilters(rows,truth,frame);
+  const labels={ramp:'Ram-Lak',soft:'Smoothed',plain:'Unfiltered'};
+  $('match').textContent='RMSE at '+frame+'/'+count+' views · '+
+    scores.map(s=>labels[s.mode]+' '+s.rmse.toFixed(3)).join(' · ');
+};
 compute();

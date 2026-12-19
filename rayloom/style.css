@@ -83,3 +83,7 @@ header button{padding:0 6px;font-size:12px;min-height:36px}
 #save svg{display:none}
 }
 @media(max-width:370px){h1{font-size:36px}.brand svg{display:none}.studio{padding:10px 10px 0}select{font-size:12px}}
+.comparison{display:flex;align-items:center;gap:16px;color:var(--soft);font-size:14px;margin:0 0 20px}
+#compare{flex:none;border-color:var(--accent);color:var(--accent)}
+#match{font-variant-numeric:tabular-nums}
+@media(max-width:600px){.comparison{align-items:stretch;flex-direction:column;gap:9px}}
