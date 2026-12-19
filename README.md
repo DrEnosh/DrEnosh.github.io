@@ -8,6 +8,7 @@ I build interactive experiments in healthcare operations, medical imaging and AI
 
 | Project | Experiment | Source and tests |
 | --- | --- | --- |
+| [VeilGrid](https://drenosh.github.io/veilgrid/) | Group synthetic visits and see how much detail survives a minimum group size. | [k-anonymity and optimization](veilgrid/) |
 | [Caliper](https://drenosh.github.io/caliper/) | Audit predicted appointment no-shows and uncover errors hidden by pooling two clinics. | [Probability calibration](caliper/) |
 | [RelayRun](https://drenosh.github.io/relayrun/) | Route a courier to six clinics under bridge closures and delivery deadlines. | [Shortest paths and optimization](relayrun/) |
 | [RingTrace](https://drenosh.github.io/ringtrace/) | Investigate a network of 40 insurance claims. Compare the precision and recall of a ten-claim shortlist with the automatic ranking. | [Graph analysis](ringtrace/) |
@@ -36,7 +37,7 @@ Open [the homepage](http://127.0.0.1:8000/) or visit a demo at its folder path, 
 Use Node.js 20 or newer. The demo engines use the built-in test runner.
 
 ```sh
-node --test shiftlab/engine.test.js rayloom/engine.test.js ringtrace/engine.test.js relayrun/engine.test.js caliper/engine.test.js
+node --test */engine.test.js
 ```
 
 ## Repository layout

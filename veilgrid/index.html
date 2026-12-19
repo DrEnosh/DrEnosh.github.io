@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeilGrid · Data release lab</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script>
+</head><body>
+<header class="wrap row">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M1 17 17 1l16 16-16 16Z" fill="#176250"/><path d="m6 12 16 16m-11-21 16 16m-16 5 16-16M6 23 22 7" stroke="#f8f6ee" stroke-width="2"/></svg>VeilGrid</div>
+  <button id="guide">Method</button><button id="save">Export CSV</button>
+</header>
+<main class="wrap">
+<section class="intro">
+  <small>HEALTH INFORMATICS &nbsp; / &nbsp; SYNTHETIC DATA</small>
+  <h1>How much detail can you <em>keep?</em></h1>
+  <p>Group 180 fictional visits by age, location and week. Withhold small groups, then measure what remains.</p>
+</section>
+<div class="layout">
+<section class="policy">
+  <div class="row"><h2>Release rules</h2><button id="reset">Reset</button></div>
+  <label for="k">Minimum group size <output id="minimum" for="k"></output></label>
+  <input type="range" id="k" min="2" max="10" value="5">
+  <div id="fields"></div>
+  <div class="search">
+    <label for="budget">Maximum withheld for search</label>
+    <select id="budget"><option value="0">0% · keep every visit</option><option value="5">5%</option><option selected value="10">10%</option><option value="20">20%</option><option value="30">30%</option></select>
+    <button id="best">Find best settings</button>
+    <p id="status" role="status"></p>
+  </div>
+</section>
+<section class="panel">
+  <div class="stats row" aria-live="polite">
+    <div>Released<b id="kept"></b></div>
+    <div>Withheld<b id="hidden"></b></div>
+    <div>Utility score<b id="utility"></b></div>
+  </div>
+  <div class="row groupTitle"><h2 id="title">Visit groups</h2><span id="threshold"></span></div>
+  <p>Each tile shows how many visits share the same three fields. Select a tile to inspect its services.</p>
+  <div id="tiles" role="group" aria-label="Groups by number of visits"></div>
+  <div class="legend"><span>Released</span><span>Withheld</span><span>One service only¹</span></div>
+  <div id="inspector" aria-live="polite"></div>
+  <p class="caution" id="uniform"></p>
+</section>
+</div>
+<footer class="row"><span>Educational experiment · No real records</span><a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/veilgrid">Source and tests</a></footer>
+</main>
+<dialog id="info"><form method="dialog"><button>Close</button></form><h2>Inside the experiment</h2>
+<p><strong>Group size.</strong> The three visible fields form a group key. A group smaller than the selected minimum k is withheld in full. The service field stays visible in the release and plays no role in grouping.</p>
+<p><strong>Utility.</strong> Each field starts with full credit for exact values and loses credit linearly as its interval widens. The score multiplies average field credit by the proportion of visits retained.</p>
+<p><strong>Search.</strong> The optimizer tries all 80 combinations and maximizes utility under the withholding limit. Manual settings can exceed the limit. Export always follows the current settings.</p>
+<p><strong>Limits.</strong> Even a large group can reveal its service if every visit shares it. Group size alone gives no guarantee of privacy. This educational model uses invented records and cannot certify a real dataset for release.</p></dialog>
+</body></html>
