@@ -39,5 +39,6 @@
 <p>Each point represents a band of predicted probabilities. Points above the dashed diagonal indicate more no-shows than predicted. The area of each blue dot grows with the number of appointments.</p>
 <p>Expected calibration error (ECE) averages the absolute gap between the mean score and the observed rate across ten bands, weighted by group size. The Brier score averages squared prediction errors across individual appointments. Lower is better for both.</p>
 <p>A pooled logistic model or two clinic-specific models learn from 3,000 separate examples. The audit uses 2,400 other appointments. Changing demand changes only the simulated outcomes in the audit. The chart compares equal score ranges, whose members may change after calibration.</p>
+<p>The 95% Wilson interval describes uncertainty in a single band’s observed rate assuming independent visits. It can be wide with few visits. Switching groups keeps the selected band.</p>
 <p>These invented probabilities illustrate evaluation methods. They have no validation for scheduling decisions.</p></dialog>
 </body></html>

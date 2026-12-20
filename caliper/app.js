@@ -7,7 +7,7 @@ const train=cohort(34,3000);
 const band=i=>10*i+'–'+(10*i+10)+'%';
 let results;
 
-function audit(){
+function audit(keepBand=false){
   const data=cohort(281,2400,Number($('shift').value));
   const predict=calibrate(train,$('model').value);
   results=['All','North','South'].map(site=>{
@@ -25,7 +25,7 @@ function audit(){
   $('note').textContent=both<Math.min(north,south) ?
     'Both clinics have larger errors than the pooled result suggests. Compare North and South to see where opposite errors cancel.' :
     'Switch between pooled and clinic-specific calibration. A smaller Brier score can coexist with a larger calibration error.';
-  $('band').value=model.bins.reduce((a,b)=>a.n>=b.n?a:b).i;
+  if(!keepBand) $('band').value=model.bins.reduce((a,b)=>a.n>=b.n?a:b).i;
   plot();
 }
 function current(){return results.find(r=>r.site===$('site').value);}
@@ -49,19 +49,19 @@ function plot(){
   for(let j=0;j<10;j++)svg+=`<rect data-band="${j}" x="${x(j/10)}" y="25" width="48" height="288" fill="transparent" cursor="pointer"/>`;
   $('graph').innerHTML=svg;
   const b=model.bins[i];
-  $('inspect').textContent=b.n ? `Selected model · ${b.n} appointments · ${pct(b.mean)} mean prediction · ${b.events} observed no-shows (${pct(b.rate)}).` : 'No appointments fall in this band for the selected model.';
+  $('inspect').textContent=b.n ? `Selected model · ${b.n} appointments · ${pct(b.mean)} mean prediction · ${b.events} observed no-shows (${pct(b.rate)}). 95% Wilson interval for the observed rate · ${pct(b.lower)}–${pct(b.upper)}.` : 'No appointments fall in this band for the selected model.';
 }
 for(let i=0;i<10;i++)$('band').add(new Option(band(i),i));
-for(const id of methods)$(id).onchange=audit;
+for(const id of methods)$(id).onchange=()=>audit(true);
 $('band').onchange=plot;
 $('graph').onclick=e=>{if(e.target.hasAttribute('data-band')){$('band').value=e.target.dataset.band;plot();}};
 $('guide').onclick=()=>$('info').showModal();
 $('reset').onclick=()=>{methods.forEach(id=>$(id).selectedIndex=0);audit();};
 $('save').onclick=()=>{
-  const rows=[['method','shift','site','lower_bound','upper_bound','count','events','mean_prediction','observed_rate','overall_ece','overall_brier']];
+  const rows=[['method','shift','site','lower_bound','upper_bound','count','events','mean_prediction','observed_rate','overall_ece','overall_brier','observed_lower_95','observed_upper_95']];
   for(const r of results)for(const key of ['raw','model']){
     const report=r[key];
-    for(const b of report.bins)rows.push([key==='raw'?'raw':$('model').value,$('shift').value,r.site,b.i/10,(b.i+1)/10,b.n,b.events,b.mean,b.rate,report.ece,report.brier]);
+    for(const b of report.bins)rows.push([key==='raw'?'raw':$('model').value,$('shift').value,r.site,b.i/10,(b.i+1)/10,b.n,b.events,b.mean,b.rate,report.ece,report.brier,b.lower,b.upper]);
   }
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));

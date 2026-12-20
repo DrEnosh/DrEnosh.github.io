@@ -21,9 +21,13 @@ The pooled and clinic-specific methods fit logistic intercepts and slopes on the
 - **Brier score** is the mean squared difference between individual probabilities and binary outcomes.
 - The CSV uses fractions for probabilities and ECE. Empty bands have blank rates. Chart lines connect populated bands only. The selected model and original model can assign different visits to the same band.
 
+## How precise is the observed rate?
+
+Select a band and change clinics or demand. The selection stays fixed until you reset or pick another band. The inspector and last two CSV columns give a pointwise 95% Wilson score interval for the observed no-show proportion. Empty bands have blank bounds. Small groups can have wide intervals even when no events occurred.
+
 ## Limits
 
-Binning and sample size affect ECE. These are single synthetic runs without confidence intervals. Lower pooled error cannot establish performance at every clinic. The demo has no patient data and provides no basis for real appointment or care decisions.
+Binning and sample size affect ECE. The intervals assume independent visits within a band. They do not cover model-fitting uncertainty, comparisons across many bands, ECE or Brier scores. Lower pooled error cannot establish performance at every clinic. The demo has no patient data and provides no basis for real appointment or care decisions.
 
 ## Run and test
 

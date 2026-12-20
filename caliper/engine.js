@@ -40,6 +40,17 @@ const Caliper = (() => {
     return r=>models[r.site](r);
   }
 
+  // Pointwise Wilson score interval for a binomial proportion.
+  function wilson(events,n) {
+    if(!Number.isInteger(n)||!Number.isInteger(events)||events<0||events>n)
+      throw new RangeError('Invalid event counts');
+    if(!n)return [null,null];
+    const z=1.95996398454, p=events/n, d=n+z*z;
+    const center=(events+z*z/2)/d;
+    const margin=z*Math.sqrt(n*p*(1-p)+z*z/4)/d;
+    return [events===0?0:center-margin,events===n?1:center+margin];
+  }
+
   function evaluate(rows, predict, count=10) {
     if (!rows.length) throw new RangeError('Empty audit cohort');
     const bins=Array.from({length:count},(_,i)=>({i,n:0,sum:0,events:0}));
@@ -55,9 +66,10 @@ const Caliper = (() => {
       gap+=Math.abs(b.sum-b.events);
       b.mean=b.n?b.sum/b.n:null;
       b.rate=b.n?b.events/b.n:null;
+      [b.lower,b.upper]=wilson(b.events,b.n);
     }
     return {bins,brier:loss/rows.length,ece:gap/rows.length,n:rows.length};
   }
-  return {cohort,calibrate,evaluate};
+  return {cohort,calibrate,evaluate,wilson};
 })();
 if(typeof module!=='undefined')module.exports=Caliper;
