@@ -11,6 +11,10 @@ One courier leaves a depot with supplies for six fictional clinics. Each clinic 
 3. Choose **Optimize route**. In the default example all six stops arrive on time and both trips take 85 minutes.
 4. Close the north bridge or enable rush hour. The current order stays fixed for comparison. Optimize again to reroute. The comparison table always recalculates all three plans under the current conditions.
 
+## Compare bridge closures
+
+The original comparison varies the delivery order under a single road condition. **Bridge stress test** instead fixes the current order and computes shortest paths with all bridges open and with each bridge closed individually. It updates after manual moves, optimization, traffic or departure changes. Select a crossing to load it on the map. Minutes late are summed over the six clinics. The summary counts closures that cause additional missed deadlines, so also check the minutes if the on-time count stays unchanged.
+
 ## How it works
 
 The district is an eight-column, six-row undirected network. A river separates two halves linked by three bridges. A closure removes both directions of one crossing. The invented road weights are fixed for each run. Rush hour adds three minutes to designated central roads.

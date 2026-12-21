@@ -79,8 +79,21 @@ function display(mode){
   }).join('');
   $('scores').innerHTML=[['Current',route],['Nearest first',greedy],['Optimized',best]].map(([name,p])=>
     `<tr><td>${name}</td><td>${6-p.missed} / 6</td><td>${p.late} min</td><td>${p.end-delay} min</td></tr>`).join('');
+  const scenarios=Relay.crossings(order,$('traffic').value==='rush',delay);
+  const names={none:'None',north:'North',central:'Central',south:'South'};
+  $('crossings').innerHTML=scenarios.map(s=>
+    `<tr><td><button data-closure="${s.closure}" aria-pressed="${s.closure===$('closure').value}">${names[s.closure]}</button></td><td>${s.onTime} / 6</td><td>${s.late}</td><td>${s.duration} min</td></tr>`).join('');
+  const count=scenarios.slice(1).filter(s=>s.onTime<scenarios[0].onTime).length;
+  $('impact').textContent='Compared with all bridges open, fewer deliveries arrive on time in '+count+' of 3 scenarios.';
   draw();
 }
+$('crossings').onclick=e=>{
+  const closure=e.target.dataset.closure;
+  if(!closure)return;
+  $('closure').value=closure;
+  load();
+  $('crossings').querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+};
 function load(reset=false){
   net=network($('closure').value,$('traffic').value==='rush');
   background=district();

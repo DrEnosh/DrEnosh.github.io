@@ -47,3 +47,19 @@ test('incomplete, repeated and unknown stops are rejected',()=>{
   for(const order of [[],[0,0,1,2,3,4],[0,1,2,3,4,clinics.length]])
     assert.throws(()=>plan(net,order),/once/);
 });
+
+test('stress test keeps custom order and agrees with each separately loaded network',()=>{
+  const {crossings}=require('./engine');
+  const order=Object.freeze([4,3,2,0,1,5]);
+  for(const rush of [false,true])for(const delay of [0,15]){
+    const rows=crossings(order,rush,delay);
+    assert.deepEqual(rows.map(r=>r.closure),['none','north','central','south']);
+    for(const r of rows){
+      const p=plan(network(r.closure,rush),order,delay);
+      assert.equal(r.onTime,6-p.missed);
+      assert.equal(r.late,p.late);
+      assert.equal(r.duration,p.end-delay);
+    }
+    assert.ok(rows.some(r=>r.duration>rows[0].duration));
+  }
+});

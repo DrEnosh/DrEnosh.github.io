@@ -99,6 +99,12 @@ const Relay = (() => {
     visit([],clinics.map((_,i)=>i));
     return {...best,checked};
   }
-  return {origin,clinics,network,shortest,plan,nearest,optimize};
+  function crossings(order,rush=false,delay=0){
+    return ['none','north','central','south'].map(closure=>{
+      const route=plan(network(closure,rush),order,delay);
+      return {closure,onTime:clinics.length-route.missed,late:route.late,duration:route.end-delay};
+    });
+  }
+  return {origin,clinics,network,shortest,plan,nearest,optimize,crossings};
 })();
 if(typeof module!=='undefined')module.exports=Relay;
