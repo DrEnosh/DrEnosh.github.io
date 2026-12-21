@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PairLens · Model comparison</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script>
+</head><body>
+<header><div class="wrap row">
+<strong><svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true"><circle cx="12" cy="16" r="10" stroke="#b7fcdf" stroke-width="4" fill="none"/><circle cx="24" cy="16" r="10" stroke="white" stroke-width="4" fill="none"/></svg>PairLens</strong>
+<button id="help">Method</button><button id="reset">Reset</button></div></header>
+<main class="wrap">
+<div class="intro"><small>AI EVALUATION &nbsp; / &nbsp; CLAIM DOCUMENTS</small>
+<h1>Which errors changed?</h1>
+<p>Compare two simulated models that flag missing attachments in the same 96 claim packets.</p></div>
+<section class="controls">
+<label>Input channel<select id="source"><option value="All">All channels</option><option>Scan</option><option>Portal</option><option>Fax</option></select></label>
+<label>Flag scores at or above <output id="value"></output><input type="range" min="20" max="80" step="5" value="50" id="cutoff"></label>
+<button id="save">Export cases ↓</button>
+</section>
+<section class="metrics" aria-live="polite">
+<div>Model A accuracy<b id="a"></b></div><div>Model B accuracy<b id="b"></b></div>
+<div>Change (B − A)<b id="delta"></b></div><div>Exact paired p<b id="p"></b></div>
+</section>
+<div class="grid">
+<section><div class="row"><h2>Paired outcomes</h2><small id="count"></small></div>
+<p>Select a group to inspect its packets.</p>
+<div id="matrix">
+<button id="both">Both correct<b></b></button><button id="gain">B fixed A’s error<b></b></button>
+<button id="loss">B introduced an error<b></b></button><button id="neither">Both wrong<b></b></button>
+</div><p id="explain"></p>
+</section>
+<section><div class="row"><h2>Case review</h2><small id="index"></small></div>
+<p id="group"></p>
+<div id="case"></div>
+<div class="row nav"><button id="prev" aria-label="Previous case">←</button><button id="flip">Flip reference</button><button id="next" aria-label="Next case">→</button></div>
+<p id="edits" role="status"></p>
+</section></div>
+<footer class="row"><span>Synthetic packets only · No claim decisions</span><a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/pairlens">Source and tests</a></footer>
+</main>
+<dialog id="info"><form method="dialog"><button>Close</button></form><h2>Reading the comparison</h2>
+<p>A score at the cutoff counts as a missing attachment. Each packet has a simulated reference label. Flip it to see how annotation errors change the comparison. Reset restores every label.</p>
+<p>Only cases where exactly one model is right contribute to the exact McNemar test. Under equal chances of a win in either direction, p is the probability of a split at least this uneven, conditional on the number of disagreements.</p>
+<p>Try Fax at 50%. Equal accuracy can conceal different mistakes. The test assumes independent packets and fixed choices. Exploring thresholds and editing labels makes these values descriptive.</p></dialog>
+</body></html>
