@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StockTide · Hospital supplies</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script>
+</head><body>
+<header class="row"><strong><svg viewBox="0 0 36 36" width="38" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#164943"/><path d="M7 12L18 7L29 12L18 17ZM7 18L18 23L29 18M7 24L18 29L29 24" stroke="#effba2" stroke-width="2.5" fill="none"/></svg>StockTide</strong>
+<button id="help">Rules</button><button id="save">Daily CSV ↓</button></header>
+<main>
+<div class="intro"><small>HOSPITAL OPERATIONS &nbsp; / &nbsp; SUPPLY PLANNING</small>
+<h1>Keep the shelves stocked.</h1>
+<p>Balance missed requests and expired test kits over four simulated weeks.</p></div>
+<div class="layout">
+<aside>
+<div class="row"><h2>Order policy</h2><button id="reset">Reset</button></div>
+<label>Demand<select id="scenario"><option value="steady">Typical month</option><option value="surge">Six-day surge</option><option value="quiet">Quiet month</option></select></label>
+<label>Issue first<select id="rule"><option value="fifo">Oldest arrival · FIFO</option><option value="fefo">Earliest expiry · FEFO</option></select></label>
+<label>Delivery time <output id="delay"></output><input id="lead" type="range" min="1" max="4" value="2"></label>
+<label>Reorder at or below <output id="level"></output><input id="point" type="range" min="0" max="80" step="5" value="25"></label>
+<label>Order size <output id="size"></output><input id="batch" type="range" min="10" max="80" step="5" value="45"></label>
+<button id="best">Find lowest penalty</button>
+<p id="note" role="status"></p>
+</aside>
+<article>
+<section class="metrics" aria-live="polite">
+<div>Fill rate<b id="fill"></b></div><div>Missed<b id="miss"></b></div>
+<div>Expired<b id="expired"></b></div><div>Penalty<b id="cost"></b></div>
+</section>
+<section class="calendar">
+<div class="row"><h2>Closing stock</h2><span id="orders"></span></div>
+<p>Pick a day to trace arrivals, usage and losses.</p>
+<div class="week" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+<div id="days"></div>
+<div class="legend"><span>● Missed demand</span><span>◆ Expiry</span><span>↓ Arrival</span></div>
+<div id="detail" aria-live="polite"></div>
+</section>
+</article></div>
+</main>
+<footer class="row"><span>Fictional stock · Educational use only</span><a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/stocktide">Source and tests</a></footer>
+<dialog id="info"><form method="dialog"><button>Close</button></form><h2>Simulation rules</h2>
+<p>Start with 28 kits in lot A and 15 in B. B expires at the end of day 1. Each morning, receive any delivery and issue kits to meet demand. Unfilled requests are lost. Remove expiring stock at close.</p>
+<p>Order one batch if remaining stock plus shipments on the way is at or below the reorder point. Orders must arrive by day 28. Deliveries on days divisible by three last two days including arrival. Others last nine.</p>
+<p>The penalty adds 120 points per missed kit, 35 per expired kit, one per kit held overnight and 60 per order. The search compares 510 fixed policies with the selected delivery time and full knowledge of this demand pattern.</p>
+<p>Try comparing the issue rules on day 1. A lower score on this fictional month may not transfer to other demand patterns.</p></dialog>
+</body></html>

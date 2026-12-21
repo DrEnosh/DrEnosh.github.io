@@ -9,6 +9,7 @@ I build interactive experiments in healthcare operations, medical imaging and AI
 | Project | Experiment | Source and tests |
 | --- | --- | --- |
 | [PairLens](https://drenosh.github.io/pairlens/) | Compare two document classifiers on the same claims and test how label changes affect the result. | [Paired model evaluation](pairlens/) |
+| [StockTide](https://drenosh.github.io/stocktide/) | Trace test kits by lot and compare ordering policies under changing demand. | [Inventory simulation](stocktide/) |
 | [PulsePatch](https://drenosh.github.io/pulsepatch/) | Compare filtering methods on a wearable signal and inspect errors caused by motion. | [Signal processing](pulsepatch/) |
 | [VeilGrid](https://drenosh.github.io/veilgrid/) | Group synthetic visits and see how much detail survives a minimum group size. | [k-anonymity and optimization](veilgrid/) |
 | [Caliper](https://drenosh.github.io/caliper/) | Audit predicted appointment no-shows and uncover errors hidden by pooling two clinics. | [Probability calibration](caliper/) |
