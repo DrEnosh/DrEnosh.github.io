@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaimLag · Claims development</title><link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><strong><i>◢</i> ClaimLag</strong><button id="reset">Reset</button><button id="save">Export CSV</button></header>
+<main>
+<small>INSURANCE ANALYTICS &nbsp; / &nbsp; PAID CLAIMS</small>
+<h1>What remains unpaid?</h1>
+<p>Estimate future payments from a partial claims history. Reveal the final totals to check the estimate.</p>
+<div class="controls">
+<label>Payment pattern<select id="pattern"><option value="slow">Slower from May</option><option value="steady">Stable</option></select></label>
+<label>Data through<select id="cut"><option value="8">August</option><option value="7">July</option><option value="6">June</option></select></label>
+<label>History per factor<select id="window"><option value="8">All available</option><option value="4">Last 4 pairs</option><option value="2">Last 2 pairs</option></select></label>
+<button id="reveal" aria-pressed="false">Reveal outcome</button>
+</div>
+<div class="stats" aria-live="polite"><div>Paid so far<b id="paid"></b></div><div>Estimated unpaid<b id="pending"></b></div><div id="check"></div></div>
+<div class="layout">
+<section><h2>Cumulative payments</h2>
+<p>Rows start in the month of care. Columns count months since care, starting at zero. Values in ₹ thousands.</p>
+<div class="legend"><span>Observed</span><span>Projected</span></div>
+<div id="triangle"></div>
+</section>
+<aside>
+<h2 id="title"></h2><p id="summary"></p>
+<div id="path"></div>
+<p id="hint"></p>
+</aside></div>
+<details><summary>How the chain ladder works</summary>
+<p>Each step divides the sum of later payments by the sum of earlier payments for the same eligible rows. Both cells must already be known. Multiply the last observed value by each remaining factor to estimate the final total.</p>
+<p>Switch between stable and slow payments to see how the method depends on past patterns. Changing settings hides the outcome. Export includes actual future payments only when revealed. Displayed amounts are rounded independently.</p></details>
+</main>
+<footer>Fictional amounts · Educational use only<a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/claimlag">Source and tests</a></footer>
+</body></html>

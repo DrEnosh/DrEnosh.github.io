@@ -9,6 +9,7 @@ I build interactive experiments in healthcare operations, medical imaging and AI
 | Project | Experiment | Source and tests |
 | --- | --- | --- |
 | [MaskBench](https://drenosh.github.io/maskbench/) | Compare overlap and boundary errors on a synthetic image segmentation. | [Segmentation metrics](maskbench/) |
+| [ClaimLag](https://drenosh.github.io/claimlag/) | Estimate unpaid claims and reveal the effect of slower settlements. | [Chain-ladder projection](claimlag/) |
 | [PairLens](https://drenosh.github.io/pairlens/) | Compare two document classifiers on the same claims and test how label changes affect the result. | [Paired model evaluation](pairlens/) |
 | [StockTide](https://drenosh.github.io/stocktide/) | Trace test kits by lot and compare ordering policies under changing demand. | [Inventory simulation](stocktide/) |
 | [PulsePatch](https://drenosh.github.io/pulsepatch/) | Compare filtering methods on a wearable signal and inspect errors caused by motion. | [Signal processing](pulsepatch/) |
