@@ -1,0 +1,46 @@
+*{box-sizing:border-box}
+body{background:#0b1121;color:#ecf2ff;font:16px/1.5 system-ui,sans-serif;width:min(1030px,93%);margin:auto}
+header,.row,footer,#legend,.check{display:flex;align-items:center;gap:12px}
+header{padding:18px 0;border-bottom:1px solid #29314a;margin-bottom:30px}
+header strong{font-size:22px;letter-spacing:-1px;margin-right:auto}
+header span,small,output,a,#legend span:first-child{color:#62e6d0}
+button,input,select,summary{cursor:pointer}
+button,select{background:#212e46;color:white;font:600 14px system-ui;border:1px solid #384864;border-radius:10px;padding:10px 15px;min-height:44px}
+button:hover{border-color:#62e6d0}
+:focus-visible{outline:3px solid #ffbf79;outline-offset:3px}
+h1,h2,p{margin:0}
+small{letter-spacing:2px;font:600 12px monospace}
+h1{font-size:clamp(33px,4.7vw,54px);letter-spacing:-.055em;line-height:1.1;margin:9px 0}
+h2{font-size:20px;letter-spacing:-.6px}
+p,footer,#legend,.metrics{color:#b4c2db}
+.layout,.metrics{display:grid;gap:16px}
+.layout{grid-template-columns:1.12fr 1fr;margin:24px 0 16px}
+section,details{border-radius:18px;background:#141e33;border:1px solid #293854;padding:22px}
+.viewer{display:flex;flex-direction:column;justify-content:space-between;background:#101829}
+.row,footer{justify-content:space-between}
+canvas{display:block;width:min(100%,410px);margin:14px auto;image-rendering:pixelated;border-radius:12px}
+#legend{justify-content:center;flex-wrap:wrap;font:13px monospace}
+#legend span:nth-child(2){color:#ffa050}
+#legend span:last-child{color:#ff86b1}
+.metrics{grid-template-columns:repeat(3,1fr);font-size:13px;gap:7px;margin-bottom:16px}
+b{font-size:clamp(20px,2.1vw,27px);display:block;color:white;font-variant-numeric:tabular-nums}
+label{display:block;font-weight:500;font-size:15px;margin:17px 0}
+output{float:right}
+input{accent-color:#62e6d0}
+input[type=range]{display:block;width:100%;height:27px;margin:6px 0 0}
+.check{min-height:40px}
+#island{width:20px;height:20px;margin:0}
+#best{background:#62e6d0;color:#0b2324;width:100%;font-size:16px}
+#tip,details p{font-size:14px;margin-top:12px}
+footer{padding:22px 0;font-size:14px}
+@media(max-width:820px){
+.layout{grid-template-columns:1fr}
+section,details{padding:15px}
+canvas{width:min(100%,330px)}
+.metrics div{display:flex;flex-direction:column;justify-content:space-between}
+header{gap:6px;margin-bottom:20px}
+header strong{font-size:18px}
+button,select{padding:7px 9px;font-size:13px}
+#legend{font-size:12px;gap:8px}
+}
+@media(max-width:380px){header span{display:none}.metrics{font-size:12px}b{font-size:17px}small{letter-spacing:1px}}

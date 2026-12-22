@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaskBench · Segmentation lab</title><link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body><header><strong><span>◩</span> MaskBench</strong><button id="reset">Reset</button><button id="save">Save PNG</button></header>
+<main>
+<small>IMAGING &nbsp; / &nbsp; SEGMENTATION AUDIT</small>
+<h1>Where does the mask drift?</h1>
+<p>Compare a simulated prediction with a known outline on a synthetic slice.</p>
+<div class="layout">
+<section class="viewer">
+<div class="row"><h2>Slice 01</h2><select id="view" aria-label="Display mode"><option>Errors</option><option>Scores</option><option>Scan</option></select></div>
+<canvas width="128" height="128" id="image" aria-label="Synthetic slice with segmentation overlay"></canvas>
+<div id="legend"></div>
+</section>
+<div>
+<section class="metrics" aria-live="polite">
+<div>Dice overlap<b id="dice"></b></div><div>Boundary match<b id="surface"></b></div><div>Worst gap<b id="gap"></b></div>
+</section>
+<section>
+<h2>Prediction settings</h2>
+<label>Score cutoff <output id="t"></output><input type="range" min="10" max="90" step="5" value="50" id="cut"></label>
+<label>Horizontal shift <output id="x"></output><input type="range" min="-12" max="12" value="3" id="shift"></label>
+<label>Boundary tolerance <output id="r"></output><input type="range" min="0" max="6" value="2" id="tol"></label>
+<label class="check"><input type="checkbox" checked id="island"> Add a distant false positive</label>
+<button id="best">Find highest Dice</button>
+<p id="tip" role="status"></p>
+</section></div></div>
+<details><summary>How to read the scores</summary>
+<p>Dice measures area overlap. Boundary match is the fraction of outline pixels within tolerance of the other outline, counting both directions. Worst gap is the largest nearest-outline distance in pixels. A tiny isolated patch can change this distance dramatically.</p>
+<p>Search tries all 17 cutoffs against the same reference. The score field is generated with a formula. This exercise has no clinical use.</p></details>
+</main><footer>Synthetic data only<a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/maskbench">Source and tests</a></footer></body></html>
