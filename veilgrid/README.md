@@ -11,6 +11,10 @@ Explore the trade-off between grouping and suppressing synthetic visit records. 
 3. Set the limit to 0% and search again. Compare the bands. The limit constrains the search only. You can still explore settings manually.
 4. **Export CSV** saves one row per retained visit, with the three displayed bands and service. The inspector can also show suppressed groups for teaching purposes. They stay out of the export.
 
+## Explore service diversity
+
+Reset and select **2** under **Minimum distinct services per group**. This withholds single-service groups even when they contain five or more visits. Select a striped tile for the reason. Search and CSV export honor both thresholds. The default of one preserves the size-only experiment. A 99-to-1 split still satisfies a minimum of two, so this extra check cannot guarantee confidentiality.
+
 ## Algorithm and assumptions
 
 A seeded generator makes 180 fictional visits with ages 20–79, eight ordered zones, twelve weeks and four independent service categories. Adjacent values form fixed bands starting at each domain's lower end. The engine groups rows by the three band labels and suppresses entire groups smaller than k. Service never contributes to the grouping key.

@@ -21,6 +21,8 @@
   <label for="k">Minimum group size <output id="minimum" for="k"></output></label>
   <input type="range" id="k" min="2" max="10" value="5">
   <div id="fields"></div>
+  <label for="types">Minimum distinct services per group</label>
+  <select id="types"><option value="1">1 · Size only</option><option>2</option><option>3</option><option>4</option></select>
   <div class="search">
     <label for="budget">Maximum withheld for search</label>
     <select id="budget"><option value="0">0% · keep every visit</option><option value="5">5%</option><option selected value="10">10%</option><option value="20">20%</option><option value="30">30%</option></select>
@@ -45,7 +47,7 @@
 <footer class="row"><span>Educational experiment · No real records</span><a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/veilgrid">Source and tests</a></footer>
 </main>
 <dialog id="info"><form method="dialog"><button>Close</button></form><h2>Inside the experiment</h2>
-<p><strong>Group size.</strong> The three visible fields form a group key. A group smaller than the selected minimum k is withheld in full. The service field stays visible in the release and plays no role in grouping.</p>
+<p><strong>Group size.</strong> The three visible fields form a group key. A group smaller than the selected minimum k is withheld in full. The service field stays visible in the release and plays no role in grouping. After grouping, the service minimum withholds groups with too few distinct services. Even a diverse group can be dominated by one service.</p>
 <p><strong>Utility.</strong> Each field starts with full credit for exact values and loses credit linearly as its interval widens. The score multiplies average field credit by the proportion of visits retained.</p>
 <p><strong>Search.</strong> The optimizer tries all 80 combinations and maximizes utility under the withholding limit. Manual settings can exceed the limit. Export always follows the current settings.</p>
 <p><strong>Limits.</strong> Even a large group can reveal its service if every visit shares it. Group size alone gives no guarantee of privacy. This educational model uses invented records and cannot certify a real dataset for release.</p></dialog>

@@ -23,7 +23,8 @@ const Veil = (() => {
     const prefix={age:'',zone:'Z',week:'W'}[dim.key];
     return prefix+first+(w===1?'':'–'+(first+w-1));
   }
-  function evaluate(records,levels,k) {
+  function evaluate(records,levels,k,minTypes=1) {
+    if(![1,2,3,4].includes(minTypes))throw new RangeError("Invalid service minimum");
     if(!records.length||!Number.isInteger(k)||k<2||k>records.length||
       levels.length!==3||dimensions.some((d,i)=>!d.widths[levels[i]]))throw new RangeError('Invalid policy');
     const groups=new Map();
@@ -37,25 +38,27 @@ const Veil = (() => {
     let hidden=0, uniform=0;
     for(const c of classes){
       c.size=c.services.length;
-      c.hidden=c.size<k;
+      c.types=new Set(c.services).size;
+      c.hidden=c.size<k||c.types<minTypes;
       if(c.hidden)hidden+=c.size;
-      else if(new Set(c.services).size===1)uniform++;
+      else if(c.types===1)uniform++;
     }
     const retained=records.length-hidden;
     const detail=dimensions.reduce((s,d,i)=>s+(1-(d.widths[levels[i]]-1)/(d.widths.at(-1)-1)),0)/3;
     return {classes,hidden,uniform,retained,levels:levels.slice(),k,utility:detail*retained/records.length};
   }
-  function optimize(records,k,maxPercent) {
+  function optimize(records,k,maxPercent,minTypes=1) {
     if(!(maxPercent>=0&&maxPercent<=100))throw new RangeError('Invalid budget');
     let best=null,checked=0;
     for(const a of dimensions[0].widths.keys())
       for(const z of dimensions[1].widths.keys())
         for(const w of dimensions[2].widths.keys()){
-          const p=evaluate(records,[a,z,w],k);
+          const p=evaluate(records,[a,z,w],k,minTypes);
           checked++;
           if(p.hidden*100>records.length*maxPercent)continue;
           if(!best||p.utility>best.utility||(p.utility===best.utility&&p.hidden<best.hidden))best=p;
         }
+    if(!best)throw new RangeError('No feasible release');
     return {...best,checked};
   }
   function release(result) {

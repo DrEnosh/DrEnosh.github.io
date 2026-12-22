@@ -38,3 +38,23 @@ test('edge cases include full suppression and full generalization',()=>{
   assert.throws(()=>evaluate(rows,[1,1,1],3),RangeError);
   assert.throws(()=>optimize(rows,2,-1),RangeError);
 });
+
+test('a group can pass size and fail service diversity',()=>{
+  const mono=records.map(r=>({...r,service:'Consult'}));
+  assert.equal(evaluate(mono,[4,3,3],5,2).hidden,180);
+  assert.throws(()=>optimize(mono,5,10,2),/No feasible/);
+  assert.throws(()=>evaluate(records,[2,1,2],5,0),RangeError);
+});
+test('every exported group meets both thresholds after search',()=>{
+  for(const m of [2,3,4]){
+    const plan=optimize(records,5,10,m);
+    const groups=new Map();
+    for(const [a,z,w,s] of release(plan)){
+      const key=[a,z,w].join('/');
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push(s);
+    }
+    assert.ok(plan.retained>=162&&groups.size>0);
+    for(const services of groups.values())assert.ok(services.length>=5&&new Set(services).size>=m);
+  }
+});
