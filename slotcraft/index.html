@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SlotCraft · Imaging waitlist</title><link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><strong>▦ SlotCraft</strong><button id="reset">Reset</button><button id="save">Export CSV</button></header>
+<main><small>IMAGING OPERATIONS &nbsp; / &nbsp; WAITLIST</small>
+<h1>Who fits the open slots?</h1>
+<p>Fill eight cancellations on one scanner. Each request has a duration and a window of acceptable start times.</p>
+<div class="summary" aria-live="polite"><div>First fit<b id="first"></b></div><div>Optimized<b id="best"></b></div><div>Scan time<b id="used"></b></div><div>Wait days served<b id="wait"></b></div></div>
+<div class="layout">
+<section>
+<div class="row"><h2>Scanner schedule</h2><select id="mode" aria-label="Schedule method"><option value="best">Optimized</option><option value="first">First fit</option></select></div>
+<p>Select a time to inspect matching requests.</p>
+<div id="board"></div>
+</section>
+<aside><h2 id="time"></h2>
+<p id="capacity"></p>
+<button id="close"></button>
+<h3>Eligible requests</h3>
+<p>Choose one to lock its booking. A new lock replaces the previous one.</p>
+<div id="choices"></div>
+<button id="clear">Release booking</button>
+<p id="note" role="status"></p>
+</aside></div>
+<details><summary>See all requests and scheduling rules</summary>
+<p>First fit processes requests by longest wait and assigns the earliest compatible opening. Optimization maximizes bookings, then the sum of days already waited by booked requests, then scheduled scan minutes. Both methods respect the same lock. Wait days served describes the booked group, not time saved.</p>
+<table><thead><tr><th>Request</th><th>Minutes</th><th>Start range</th><th>Wait</th></tr></thead><tbody id="list"></tbody></table>
+<p>One booking per opening. Unused minutes cannot be combined. No clinical priority, setup or travel constraints are modeled.</p></details>
+</main><footer>Fictional requests · Simulation only<a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/slotcraft">Source and tests</a></footer>
+</body></html>

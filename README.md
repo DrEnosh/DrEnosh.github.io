@@ -9,6 +9,7 @@ I build interactive experiments in healthcare operations, medical imaging and AI
 | Project | Experiment | Source and tests |
 | --- | --- | --- |
 | [FoldGuard](https://drenosh.github.io/foldguard/) | Trace how repeat visits inflate test accuracy when a model encounters familiar patients. | [Patient-level validation](foldguard/) |
+| [SlotCraft](https://drenosh.github.io/slotcraft/) | Match waitlisted imaging requests to open slots and explore scheduling trade-offs. | [Constrained matching](slotcraft/) |
 | [MaskBench](https://drenosh.github.io/maskbench/) | Compare overlap and boundary errors on a synthetic image segmentation. | [Segmentation metrics](maskbench/) |
 | [ClaimLag](https://drenosh.github.io/claimlag/) | Estimate unpaid claims and reveal the effect of slower settlements. | [Chain-ladder projection](claimlag/) |
 | [PairLens](https://drenosh.github.io/pairlens/) | Compare two document classifiers on the same claims and test how label changes affect the result. | [Paired model evaluation](pairlens/) |
