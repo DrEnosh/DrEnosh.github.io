@@ -57,3 +57,13 @@ test('both match partitions account for every event across control extremes', ()
     }
   }
 });
+
+test('timing keeps signs, includes exact matches and excludes unpaired events',()=>{
+  const {align}=require('./engine');
+  const r=align([10,30,60,85],[5,10,30,65]);
+  assert.deepEqual(r.pairs.map(p=>p.reference),[10,30,60]);
+  assert.deepEqual(r.pairs.map(p=>p.offsetMs),[-100,0,100]);
+  assert.equal(r.mae,200/3);
+  assert.equal(align([5],[12]).mae,null);
+  assert.equal(align([5],[5]).mae,0);
+});

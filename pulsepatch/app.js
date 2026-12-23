@@ -53,6 +53,10 @@ function update(){
   $('bpm').textContent=num('rate')+' bpm';
   $('level').textContent=num('threshold').toFixed(2);
   $('strength').textContent=num('motion').toFixed(2)+'×';
+  $('timing').textContent='Mean absolute timing error for matched beats · '+Object.entries(names).map(([key,name])=>{
+    const value=runs[key].mae;
+    return name+' '+(value===null?'—':value.toFixed(1)+' ms');
+  }).join(' · ');
   $('total').textContent=data.beats.length+' reference beats · Matches allow ±100 ms · Scores use the full trace.';
   $('tip').textContent=method==='basic'?'Switch to motion cancellation and look for fewer orange markers between 6 and 12 seconds.':'Inspect 10.82 seconds. This disturbance has no motion counterpart, so cancellation can leave a false peak.';
   plot();
@@ -78,10 +82,14 @@ $('reset').onclick=()=>{
 };
 $('help').onclick=()=>$('guide').showModal();
 $('download').onclick=()=>{
-  const rows=[['rate_bpm','movement','threshold','method','event','seconds']];
+  const rows=[['rate_bpm','movement','threshold','method','event','seconds','reference_seconds','offset_ms']];
   for(const [key,run] of Object.entries(runs)){
     for(const type of ['matched','extra','missed']){
-      for(const i of run[type])rows.push([num('rate'),num('motion'),num('threshold'),key,type,i/hz]);
+      run[type].forEach((i,j)=>{
+        const pair=type==='matched'?run.pairs[j]:null;
+        const reference=pair?pair.reference/hz:type==='missed'?i/hz:'';
+        rows.push([num('rate'),num('motion'),num('threshold'),key,type,i/hz,reference,pair?.offsetMs??'']);
+      });
     }
   }
   const link=document.createElement('a');

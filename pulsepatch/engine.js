@@ -58,23 +58,33 @@ const Pulse = (() => {
     return peaks;
   }
   // Sorted one-to-one matching, including boundaries of the tolerance window.
-  function score(truth,peaks,tolerance=5){
+  function align(truth,peaks,tolerance=5){
+    const pairs=[];
     let j=0;
     const matched=[],extra=[],missed=[];
     for(const p of peaks){
       while(j<truth.length&&truth[j]<p-tolerance)missed.push(truth[j++]);
-      if(j<truth.length&&Math.abs(truth[j]-p)<=tolerance){matched.push(p);j++;}
+      if(j<truth.length&&Math.abs(truth[j]-p)<=tolerance){
+        const reference=truth[j++];
+        pairs.push({reference,offsetMs:(p-reference)*1000/hz});
+        matched.push(p);
+      }
       else extra.push(p);
     }
     missed.push(...truth.slice(j));
     const total=truth.length+peaks.length;
-    return {matched,extra,missed,f1:total?2*matched.length/total:0};
+    const mae=pairs.length?pairs.reduce((s,r)=>s+Math.abs(r.offsetMs),0)/pairs.length:null;
+    return {pairs,mae,matched,extra,missed,f1:total?2*matched.length/total:0};
+  }
+  function score(truth,peaks,tolerance){
+    const {pairs,mae,...summary}=align(truth,peaks,tolerance);
+    return summary;
   }
   function analyze(data,mode,threshold){
     const signal=filter(data.raw,data.motion,mode);
     const peaks=detect(signal,threshold);
-    return {signal,peaks,...score(data.beats,peaks)};
+    return {signal,peaks,...align(data.beats,peaks)};
   }
-  return {hz,seconds,generate,smooth,filter,detect,score,analyze};
+  return {hz,seconds,generate,smooth,filter,detect,score,analyze,align};
 })();
 if(typeof module!=='undefined')module.exports=Pulse;

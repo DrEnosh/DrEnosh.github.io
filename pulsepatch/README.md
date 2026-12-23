@@ -11,6 +11,12 @@ Test a peak detector on a synthetic optical recording paired with a motion senso
 3. Change the generator rate, movement strength or threshold. Zoom to four seconds and drag the timeline. The chart counts events in view while the table always scores all 24 seconds.
 4. **Export events** downloads both runs as CSV. Matched and extra events use detected times. Misses use reference times. Times are in seconds from the start of the recording.
 
+## Timing accuracy
+
+Two detections can count as matches yet differ by several samples. The full-recording summary averages absolute differences over matched beats only, with a dash for no matches. Read this alongside F1 because a detector can miss many beats and still time its remaining detections well.
+
+The CSV preserves the original seconds column and adds reference_seconds and offset_ms. A positive offset means late detection. Extra peaks have no reference and unmatched events have no offset. Each sample is 20 ms. Matching uses the first eligible reference in time order.
+
 ## Signal processing
 
 The generator creates 1,200 samples at 50 Hz. It varies the interval around the selected rate and combines a two-part pulse with drift, seeded noise, motion and an independent optical disturbance. Movement strength scales contamination in the optical channel.
