@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FoldGuard · Validation lab</title><link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body><header><strong>▥ FoldGuard</strong><button id="reset">Reset</button><button id="save">Export CSV</button></header>
+<main>
+<small>HEALTHCARE AI &nbsp; / &nbsp; VALIDATION LAB</small>
+<h1>Is the model recognizing patients?</h1>
+<p>48 fictional patients. Four visits each. Random labels. See how repeated visits can inflate accuracy.</p>
+<div class="layout">
+<section class="results">
+<h2>Four-fold accuracy</h2><p>Choose a split to inspect the predictions.</p>
+<button id="visit">Split by visit <b></b><i></i><span></span></button>
+<button id="person">Split by patient <b></b><i></i><span></span></button>
+<label>Visit noise <output id="value"></output><input type="range" id="noise" min="0" max="150" value="15" step="5"></label>
+<label>Fold assignment<select id="seed"><option value="71">Shuffle A</option><option value="835">Shuffle B</option><option value="166">Shuffle C</option></select></label>
+<p id="gap" role="status"></p>
+</section>
+<section>
+<div class="row"><h2>Patient map</h2><label>Test fold <select id="fold"><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div>
+<p>Each tile shows four visits in order. Select a patient to trace the nearest training example.</p>
+<div id="map"></div>
+<div class="legend"><span>Test visit</span><span>Training visit</span></div>
+<div id="detail" aria-live="polite"></div>
+</section>
+</div>
+<details><summary>Why does the score change?</summary>
+<p>Each patient has a random binary label and six persistent random features. Visits add independent noise. A nearest-neighbor model copies the label of the closest training visit using Euclidean distance. It never receives the patient ID.</p>
+<p>When another visit from the same patient is available, those features can act like a fingerprint. Splitting by patient tests transfer to unseen people. Noise controls the full width of the uniform perturbation on each feature. Both scores pool all four test folds.</p></details>
+</main><footer>Synthetic data only<a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/foldguard">Source and tests</a></footer></body></html>
