@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PathWeave · Outpatient process mining</title><link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><strong>⤷ PathWeave</strong><button id="reset">Reset</button><button id="save">Export visits</button></header>
+<main><small>HOSPITAL OPERATIONS &nbsp; / &nbsp; PROCESS MINING</small>
+<h1>Where do visits slow down?</h1>
+<p>Trace 120 fictional outpatient visits. Pick a handoff and test a limit on waiting time.</p>
+<div class="controls">
+<label>Clinic<select id="site"><option value="All">Both clinics</option><option>Hill</option><option>Lake</option></select></label>
+<label>Visit type<select id="type"><option value="all">All visits</option><option value="repeat">Repeated steps</option><option value="direct">No repeats</option></select></label>
+<label>Wait limit <output id="limit"></output><input id="cap" type="range" min="0" max="50" value="15"></label>
+</div>
+<div class="metrics" aria-live="polite"><div>Median visit<b id="before"></b></div><div>With limit<b id="after"></b></div><div>Visits shortened<b id="affected"></b></div><div>Total time saved<b id="saved"></b></div></div>
+<div class="grid">
+<section><h2>Wait by handoff</h2>
+<p>Ranked by total minutes between steps. A visit can make the same handoff twice.</p>
+<div id="edges"></div>
+</section>
+<section><h2>Visit explorer</h2>
+<p id="focus"></p>
+<div class="row"><button id="prev" aria-label="Previous visit">←</button><strong id="which"></strong><button id="next" aria-label="Next visit">→</button></div>
+<div id="trace" aria-live="polite"></div>
+<p id="result"></p>
+</section></div>
+<details><summary>How the simulation works</summary>
+<p>Events are grouped by visit and sorted by start time. A handoff runs from the end of one step to the start of the next. The limit shortens only excess waiting on the selected handoff. All other waits and service times stay fixed.</p>
+<p>Metrics include every filtered visit. The explorer lists only visits containing this handoff, largest savings first. Times show the original schedule. This what-if calculation assumes unlimited capacity and cannot predict real savings.</p></details>
+</main><footer>Invented event log · Educational use<a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/pathweave">Source and tests</a></footer>
+</body></html>
