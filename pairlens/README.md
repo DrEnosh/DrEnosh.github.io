@@ -11,6 +11,10 @@ Compare two simulated classifiers on the same claim packets. A positive call mea
 - **Flip reference** moves the selected packet into its new group. **Restore label** undoes that edit. Edits follow packets across channel and cutoff changes until reset or reload.
 - **Export cases** saves the visible cohort, original and current labels, scores and outcomes. Gain and loss are from B's perspective.
 
+## Compare unequal costs
+
+Choose a penalty for missing an attachment. Each false alarm costs one point. The search evaluates 13 shared cutoff choices from 20% to 80% in steps of five for each model and selects the lowest cutoff among ties. Apply either result to compare both models at that cutoff. Channel filters and edited labels affect the calculation. These are invented weights. Tuning on this same cohort is optimistic and the paired test still measures unweighted disagreements.
+
 ## Method and assumptions
 
 A seeded generator assigns each of 96 fictional packets a channel, a binary reference and a shared latent signal. Two different noise levels produce correlated scores. B has more noise on faxes. Scores are rounded to whole percentages before applying the inclusive cutoff.

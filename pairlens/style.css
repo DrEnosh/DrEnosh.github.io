@@ -56,3 +56,7 @@ header button{padding:6px 9px;font-size:14px}
 small{letter-spacing:0}
 h2{font-size:19px}
 }
+.costs{margin-top:18px}
+.costs label{display:block;margin-top:12px;max-width:190px}
+#costs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+#costs button{margin-top:10px;color:#4932c2}

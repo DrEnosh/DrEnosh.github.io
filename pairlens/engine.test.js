@@ -48,3 +48,15 @@ test('fax ties hide different failures, partitions agree with direct counts',()=
     assert.ok(r.p>0&&r.p<=1);
   }
 });
+
+test('weighted search respects reference edits and chooses the lowest tied cutoff',()=>{
+  const {penalty,bestCutoff}=require('./engine');
+  const rows=[{id:'x',a:35,b:60,missing:true},{id:'y',a:40,b:40,missing:false},{id:'z',a:40,b:40,missing:false}];
+  const r=audit(rows,'All',50);
+  assert.deepEqual(penalty(r.cases,'a',40,5),{missed:1,falseAlarms:2,points:7});
+  assert.equal(bestCutoff(r.cases,'a',1).cutoff,45);
+  assert.equal(bestCutoff(r.cases,'a',5).cutoff,20);
+  assert.equal(bestCutoff(r.cases,'b',5).points,0);
+  const edited=audit(rows,'All',50,new Set(['x']));
+  assert.equal(bestCutoff(edited.cases,'a',5).cutoff,45);
+});

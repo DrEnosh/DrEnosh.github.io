@@ -17,9 +17,21 @@ function show(){
   $('flip').textContent=flips.has(r.id)?'Restore label':'Flip reference';
   $('edits').textContent=flips.size+' of 96 labels changed. '+(flips.size?'Review follows the packet when its group changes.':'Try changing a label to test the effect of a review error.');
 }
+function costs(){
+  const weight=Number($('weight').value);
+  for(const model of ['a','b']){
+    const r=PairLens.penalty(report.cases,model,Number($('cutoff').value),weight);
+    const best=PairLens.bestCutoff(report.cases,model,weight);
+    $('cost'+model).textContent='Model '+model.toUpperCase()+' · '+r.missed+' missed · '+r.falseAlarms+' false alarms · '+r.points+' points';
+    $('use'+model).textContent='Apply '+best.cutoff+'% for '+model.toUpperCase()+' ('+best.points+' pts)';
+    $('use'+model).onclick=()=>{$('cutoff').value=best.cutoff;update();};
+  }
+}
+$('weight').onchange=costs;
 function update(follow){
   const cutoff=Number($('cutoff').value);
   report=PairLens.audit(packets,$('source').value,cutoff,flips);
+  costs();
   $('value').textContent=cutoff+'%';
   $('cutoff').setAttribute('aria-valuetext',cutoff+' percent');
   for(const k of ['a','b'])$(k).textContent=(100*report[k]).toFixed(1)+'%';
@@ -56,6 +68,7 @@ $('flip').onclick=()=>{
 $('source').onchange=$('cutoff').oninput=()=>update();
 $('help').onclick=()=>$('info').showModal();
 $('reset').onclick=()=>{
+  $('weight').value=1;
   $('cutoff').value=50;$('source').value='All';flips.clear();key='gain';update();
 };
 $('save').onclick=()=>{

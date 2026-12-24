@@ -39,6 +39,23 @@ const PairLens = (() => {
     const g=groups.gain.length,l=groups.loss.length,c=groups.both.length;
     return {cases,groups,a:(c+l)/n,b:(c+g)/n,delta:(g-l)/n,p:exact(g,l)};
   }
-  return {packets,exact,audit};
+  // Evaluate the active cohort with its current reference edits.
+  function penalty(cases,model,cutoff,weight){
+    let missed=0,falseAlarms=0;
+    for(const r of cases){
+      if(r.reference&&r[model]<cutoff)missed++;
+      if(!r.reference&&r[model]>=cutoff)falseAlarms++;
+    }
+    return {missed,falseAlarms,points:missed*weight+falseAlarms};
+  }
+  function bestCutoff(cases,model,weight){
+    let best;
+    for(let cutoff=20;cutoff<=80;cutoff+=5){
+      const result=penalty(cases,model,cutoff,weight);
+      if(!best||result.points<best.points)best={...result,cutoff};
+    }
+    return best;
+  }
+  return {packets,exact,audit,penalty,bestCutoff};
 })();
 if(typeof module!=='undefined')module.exports=PairLens;
