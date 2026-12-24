@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlignLab · Image registration</title><link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body><header><strong>◎ AlignLab</strong><button id="reset">Reset</button><button id="save">Export CSV</button></header>
+<main><small>MEDICAL IMAGING &nbsp; / &nbsp; REGISTRATION</small>
+<h1>Can one landmark shift a scan?</h1>
+<p>Align two synthetic slices using six paired points. Check the result at a target the algorithm never sees.</p>
+<div class="layout"><section class="viewer">
+<div class="row"><h2>Slice overlay</h2><select id="view" aria-label="Overlay stage"><option value="after">After alignment</option><option value="before">Before alignment</option></select></div>
+<svg id="slice" role="img" aria-label="Fixed and moving phantom with six landmarks and a crosshair target" viewBox="-150 -150 300 300"></svg>
+<div class="legend"><span>● Fixed</span><span>○ Moving</span><span>＋ Target</span></div>
+</section>
+<div><section class="stats" aria-live="polite">
+<div>Fit RMS<b id="rms"></b></div><div>Target error<b id="error"></b></div><div>Correction<b id="angle"></b></div></section>
+<section><h2>Landmark experiment</h2>
+<label>Scan rotation <output id="deg"></output><input id="turn" type="range" min="-30" max="30" value="18"></label>
+<label>Misplaced point<select id="bad"></select></label>
+<label>Horizontal error <output id="dist"></output><input type="range" id="offset" min="0" max="35" value="24"></label>
+<h3>Residuals after alignment · pixels</h3>
+<p>Select a point to exclude it from the fit. Select it again to restore it.</p>
+<div id="points"></div>
+<p id="note" role="status"></p>
+</section></div></div>
+<details><summary>How the fit works</summary><p>A rigid fit rotates and translates the moving points to minimize squared distance to the fixed points. RMS summarizes errors on included points. The target crosshair measures error elsewhere. Switch the overlay to inspect the original position. Scores always describe the fitted result.</p></details>
+</main><footer>Simulated slices · No clinical use<a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/alignlab">Source and tests</a></footer>
+</body></html>
