@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LagWatch · Feed monitoring</title><link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><strong>⌁ LagWatch</strong><button id="reset">Reset</button><button id="save">Export CSV</button></header>
+<main><small>CLINICAL INFORMATICS &nbsp; / &nbsp; FEED MONITOR</small>
+<h1>Spike or sustained delay?</h1>
+<p>Track two hours of simulated hospital message transfers. Compare a single-reading alarm with a cumulative sum detector.</p>
+<div class="layout">
+<section><div class="row"><h2>Transfer latency</h2><button id="next">Next alert</button></div>
+<svg id="plot" role="img" aria-label="Latency and cumulative sum over time"></svg>
+<div class="legend"><span>● Single reading</span><span>◆ CUSUM</span><span>▧ Incident</span></div>
+<label>Inspect minute <output id="time"></output><input id="minute" type="range" min="0" max="119" value="45"></label>
+<div id="reading" aria-live="polite"></div></section>
+<aside><h2>Detection settings</h2>
+<label>Feed scenario<select id="pattern"><option value="step">Sustained delay</option><option value="ramp">Gradual slowdown</option><option value="stable">No incident</option></select></label>
+<label>Alert threshold (h) <output id="height"></output><input id="h" type="range" min="2" max="18" value="7"></label>
+<label>Allowance (k) <output id="allow"></output><input id="k" type="range" min="0" max="1.5" step="0.1" value="0.5"></label>
+<p id="base"></p>
+<p id="hint"></p></aside>
+</div>
+<section><h2>Detector comparison</h2>
+<table><thead><tr><th>Rule</th><th>First detection delay</th><th>Outside incident</th><th>Total alerts</th></tr></thead>
+<tbody id="report"></tbody></table>
+<p>Delay starts at incident onset. Each rule counts every alert, including repeats. Both ignore the first 30 minutes while learning the baseline.</p>
+</section>
+<details><summary>How to interpret the chart</summary>
+<p>The first half hour sets a median and a robust scale from the median absolute deviation. The orange rule fires at three scale units above baseline. The purple rule tracks a running sum of standardized deviation minus the allowance, floored at zero. At or above the threshold it alerts and resets before the next sample.</p>
+<p>The 08:45 spike is unrelated to the incident. In the two slowdown scenarios the shaded interval runs from 09:00 through 09:39. The detectors see only latency. Incident labels are used for scoring.</p></details>
+</main><footer>Fictional telemetry only<a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/lagwatch">Source and tests</a></footer></body></html>
