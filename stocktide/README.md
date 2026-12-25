@@ -19,6 +19,10 @@ The surge adds 12 requests per day on days 10–15. Quiet demand is 65% of typic
 
 For the selected demand and delivery time, the engine enumerates two issue rules, 17 reorder points (0–80 by five) and 15 batch sizes (10–80 by five). It minimizes penalty, then missed units, then keeps the first tie in enumeration order.
 
+## Stress-test a policy
+
+Choose **Find lowest penalty** for one demand pattern and inspect its other two scores. Then choose **Minimize worst penalty**. This second search simulates all three demand patterns for each of the same 510 policies. It minimizes the largest penalty, breaking ties by the lowest sum and then enumeration order. The selected month stays visible in the calendar and CSV. Its individual penalty can increase. The worst case covers only the three invented scenarios.
+
 ## Assumptions and limitations
 
 The optimizer sees the entire fictional month. The scores use illustrative weights and have no monetary interpretation. Short-dated arrivals are predictable, storage is unlimited, and the model omits unexpected disruptions, substitutions and future demand beyond day 28. Results are unsuitable for real procurement.

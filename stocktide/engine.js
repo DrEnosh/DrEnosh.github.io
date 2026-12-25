@@ -53,17 +53,27 @@ const StockTide=(()=>{
     const cost=missed*120+expired*35+held+orders.length*60;
     return {days,missed,expired,held,orders:orders.length,cost,fill:1-missed/total,total};
   }
-  function optimize(settings){
+  function stress(plan){
+    const costs=['steady','surge','quiet'].map(scenario=>run({...plan,scenario}).cost);
+    return {costs,worst:Math.max(...costs),sum:costs.reduce((a,b)=>a+b,0)};
+  }
+  function optimize(settings,robust=false){
     let best=null;
     for(const rule of ['fifo','fefo'])for(let point=0;point<=80;point+=5)
       for(let batch=10;batch<=80;batch+=5){
         const plan={...settings,rule,point,batch};
+        if(robust){
+          const {worst,sum}=stress(plan);
+          if(!best||worst<best.worst||(worst===best.worst&&sum<best.sum))
+            best={plan,worst,sum};
+          continue;
+        }
         const {cost,missed}=run(plan);
         if(!best||cost<best.cost||(cost===best.cost&&missed<best.missed))
           best={plan,cost,missed};
       }
     return best;
   }
-  return {run,issue,demand,defaults,optimize};
+  return {run,issue,demand,defaults,optimize,stress};
 })();
 if(typeof module!=='undefined')module.exports=StockTide;

@@ -21,6 +21,13 @@
 <label>Order size <output id="size"></output><input id="batch" type="range" min="10" max="80" step="5" value="45"></label>
 <button id="best">Find lowest penalty</button>
 <p id="note" role="status"></p>
+<div id="stress">
+<h3>Across all three months</h3>
+<p>Penalty points for this policy</p>
+<div id="penalties" aria-live="polite"></div>
+<button id="robust">Minimize worst penalty</button>
+<p>Keep delivery time fixed and protect against the most costly of the three patterns.</p>
+</div>
 </aside>
 <article>
 <section class="metrics" aria-live="polite">

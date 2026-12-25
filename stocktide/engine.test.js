@@ -58,3 +58,16 @@ test('the default search reproduces the worked example and retains scenario cons
   assert.equal(other.cost,run(other.plan).cost);
   assert.ok(other.cost<=run({scenario:'surge',lead:4}).cost);
 });
+
+test('minimax search considers all three patterns while preserving the active calendar',()=>{
+  const {stress}=require('./engine');
+  const policy={lead:2,scenario:'quiet'};
+  const best=optimize(policy,true);
+  assert.equal(best.plan.scenario,'quiet');
+  assert.equal(best.plan.lead,2);
+  const costs=['steady','surge','quiet'].map(scenario=>run({...best.plan,scenario}).cost);
+  assert.equal(best.worst,Math.max(...costs));
+  assert.equal(best.sum,costs.reduce((a,b)=>a+b));
+  assert.ok(best.worst<stress(optimize(policy).plan).worst);
+  assert.deepEqual(optimize({...policy,scenario:'steady'},true).plan,{...best.plan,scenario:'steady'});
+});

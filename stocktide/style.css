@@ -80,3 +80,7 @@ output{display:block;float:none}
 aside label:nth-child(2),aside label:nth-child(3){grid-column:1/-1}
 header svg{display:none}
 }
+#stress{grid-column:1/-1;border-top:1px solid #668b86;margin-top:18px;padding-top:16px;font-size:14px}
+#stress p{color:#d9eee6;margin-top:6px}
+#penalties{margin:12px 0;line-height:1.9}
+#robust{width:100%;color:#164943}

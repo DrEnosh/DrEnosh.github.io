@@ -27,6 +27,10 @@ function inspect(d){
 function render(message){
   const plan=settings();
   result=run(plan);
+  const {costs,worst}=StockTide.stress(plan);
+  $('penalties').innerHTML=costs.map((cost,i)=>
+    '<div class="row"><span>'+['Typical','Surge','Quiet'][i]+'</span><strong>'+
+    fmt(cost)+(cost===worst?' · worst':'')+'</strong></div>').join('');
   $('delay').textContent=plan.lead+(plan.lead===1?' day':' days');
   $('level').textContent=plan.point+' kits';
   $('size').textContent=plan.batch+' kits';
@@ -50,6 +54,13 @@ $('days').onclick=e=>{
 };
 for(const k in defaults)$(k).oninput=()=>render();
 $('reset').onclick=()=>{day=1;set(defaults);render();};
+$('robust').onclick=()=>{
+  const plan=settings();
+  const before=StockTide.stress(plan).worst;
+  const best=optimize(plan,true);
+  set(best.plan);
+  render('Worst penalty across three months · '+fmt(before)+' → '+fmt(best.worst)+'. The calendar still shows the selected month.');
+};
 $('best').onclick=()=>{
   const best=optimize(settings());
   set(best.plan);
