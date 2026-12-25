@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GradePair · Reviewer agreement</title><link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body><header><strong>◫ GradePair</strong><button id="reset">Reset</button><button id="save">Export CSV</button></header>
+<main><small>IMAGE QUALITY &nbsp; / &nbsp; ANNOTATION AUDIT</small>
+<h1>How much do reviewers agree?</h1>
+<p>Two reviewers grade 100 fictional scans. Each example starts with 80 exact matches. See why the same match rate can tell different stories.</p>
+<div class="controls">
+<label>Rating pattern<select id="preset"><option value="balanced">Balanced grades</option><option value="skewed">Mostly poor</option><option value="extreme">More extreme disagreements</option></select></label>
+<label>Disagreement penalty<select id="mode"><option value="exact">Equal for every mismatch</option><option value="linear">Linear distance</option><option value="quadratic">Squared distance</option></select></label>
+</div>
+<div class="layout">
+<section><h2>Paired grades</h2><p>Rows show reviewer A. Columns show reviewer B.</p>
+<div id="matrix"></div>
+<div id="edit">
+<strong id="choice"></strong>
+<p>Pick a nonempty cell, then change one B rating to</p>
+<div id="dest"></div>
+<button id="undo">Undo last change</button>
+</div></section>
+<aside><small>CHANCE-ADJUSTED AGREEMENT</small>
+<h2>Cohen’s kappa</h2><b id="kappa" aria-live="polite"></b>
+<div id="scale"><i></i></div><div class="row"><span>−1</span><span>0</span><span>+1</span></div>
+<div id="scores"></div>
+<button id="sample">Bootstrap interval</button><p role="status" id="ci"></p>
+</aside></div>
+<details><summary>Reading the results</summary>
+<p>Expected agreement uses each reviewer’s grade frequencies under independence. Kappa divides the excess agreement above chance by the remaining room for improvement. It is undefined if chance agreement is already perfect.</p>
+<p>Linear and squared penalties give partial credit for adjacent grades. Exact matches always count only identical grades. The bootstrap resamples paired ratings with replacement. Agreement alone cannot tell you which reviewer is right.</p></details>
+</main><footer>Synthetic ratings only<a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/gradepair">Source and tests</a></footer></body></html>

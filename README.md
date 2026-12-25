@@ -8,6 +8,7 @@ I build interactive experiments in healthcare operations, medical imaging and AI
 
 | Project | Experiment | Source and tests |
 | --- | --- | --- |
+| [GradePair](https://drenosh.github.io/gradepair/) | Compare image-quality ratings and explore how grade frequency affects agreement. | [Weighted kappa and bootstrap](gradepair/) |
 | [AlignLab](https://drenosh.github.io/alignlab/) | Measure how a misplaced landmark affects alignment at an independent target. | [Rigid registration](alignlab/) |
 | [PathWeave](https://drenosh.github.io/pathweave/) | Reconstruct outpatient journeys and model shorter waits between steps. | [Process mining](pathweave/) |
 | [FoldGuard](https://drenosh.github.io/foldguard/) | Trace how repeat visits inflate test accuracy when a model encounters familiar patients. | [Patient-level validation](foldguard/) |
