@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RecordLink · Identity review</title><link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body><header><strong>◫ RecordLink</strong><button id="reset">Reset</button><button id="save">Export CSV</button></header>
+<main><small>CLINICAL INFORMATICS &nbsp; / &nbsp; RECORD LINKAGE</small>
+<h1>One person or two?</h1>
+<p>Match 12 fictional visits to a registry. Adjust the automatic rules, then inspect ties and mistaken links.</p>
+<div class="layout">
+<aside><h2>Matching rules</h2>
+<label>Minimum score <output id="minimum"></output><input type="range" id="cut" min="35" max="100" value="80"></label>
+<label>Lead over runner-up <output id="lead"></output><input type="range" id="margin" min="0" max="40" value="12"></label>
+<div id="metrics" aria-live="polite"></div>
+<h3>Visit queue</h3>
+<div id="queue"></div>
+<p id="manual"></p>
+</aside>
+<section><div class="row"><h2 id="visit"></h2><button id="next">Next error</button></div>
+<div id="input"></div>
+<h3>Closest registry entries</h3>
+<p>Choose a candidate to override the rule. Points come from alias, birth code and zone.</p>
+<div id="pairs"></div>
+<div class="row actions"><button id="new">New person</button><button id="undo">Use rule</button><button id="reveal">Show truth</button></div>
+<div id="status" role="status"></div></section></div>
+<details><summary>Scoring and limits</summary>
+<p>Alias similarity uses normalized edit distance after removing punctuation and spaces. It contributes up to 55 points. Exact birth code and zone add 30 and 15. Missing fields earn zero. Tied leaders always go to review.</p>
+<p>The labels are invented. Even a score of 100 can be wrong when two people share fields or a field is recorded incorrectly. Scores are points, not probabilities. The demo has no access to real records.</p></details>
+</main><footer>Synthetic records only<a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/recordlink">Source and tests</a></footer>
+</body></html>

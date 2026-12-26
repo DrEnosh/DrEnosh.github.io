@@ -6,25 +6,43 @@ I build interactive experiments in healthcare operations, medical imaging and AI
 
 ## Interactive projects
 
+### Clinical informatics and AI evaluation
+
+| Project | Experiment | Source and tests |
+| --- | --- | --- |
+| [RecordLink](https://drenosh.github.io/recordlink/) | Review ambiguous patient matches and inspect false links. | [Record linkage](recordlink/) |
+| [LagWatch](https://drenosh.github.io/lagwatch/) | Detect slowdowns in a hospital data feed and compare alerts with known incident times. | [CUSUM monitoring](lagwatch/) |
+| [FoldGuard](https://drenosh.github.io/foldguard/) | Trace how repeat visits inflate test accuracy when a model encounters familiar patients. | [Patient-level validation](foldguard/) |
+| [Caliper](https://drenosh.github.io/caliper/) | Audit predicted appointment no-shows and uncover errors hidden by pooling two clinics. | [Probability calibration](caliper/) |
+| [PairLens](https://drenosh.github.io/pairlens/) | Compare two document classifiers on the same claims and test how label changes affect the result. | [Paired model evaluation](pairlens/) |
+| [VeilGrid](https://drenosh.github.io/veilgrid/) | Group synthetic visits and see how much detail survives a minimum group size. | [k-anonymity and optimization](veilgrid/) |
+
+### Hospital operations
+
+| Project | Experiment | Source and tests |
+| --- | --- | --- |
+| [PathWeave](https://drenosh.github.io/pathweave/) | Reconstruct outpatient journeys and model shorter waits between steps. | [Process mining](pathweave/) |
+| [SlotCraft](https://drenosh.github.io/slotcraft/) | Match waitlisted imaging requests to open slots and explore scheduling trade-offs. | [Constrained matching](slotcraft/) |
+| [StockTide](https://drenosh.github.io/stocktide/) | Trace test kits by lot and compare ordering policies under changing demand. | [Inventory simulation](stocktide/) |
+| [RelayRun](https://drenosh.github.io/relayrun/) | Route a courier to six clinics under bridge closures and delivery deadlines. | [Shortest paths and optimization](relayrun/) |
+| [ShiftLab](https://drenosh.github.io/shiftlab/) | Distribute four extra staff across a hospital and compare the queues with a baseline shift. | [Simulation and optimization](shiftlab/) |
+
+### Imaging and signals
+
 | Project | Experiment | Source and tests |
 | --- | --- | --- |
 | [GradePair](https://drenosh.github.io/gradepair/) | Compare image-quality ratings and explore how grade frequency affects agreement. | [Weighted kappa and bootstrap](gradepair/) |
-| [LagWatch](https://drenosh.github.io/lagwatch/) | Detect slowdowns in a hospital data feed and compare alerts with known incident times. | [CUSUM monitoring](lagwatch/) |
 | [AlignLab](https://drenosh.github.io/alignlab/) | Measure how a misplaced landmark affects alignment at an independent target. | [Rigid registration](alignlab/) |
-| [PathWeave](https://drenosh.github.io/pathweave/) | Reconstruct outpatient journeys and model shorter waits between steps. | [Process mining](pathweave/) |
-| [FoldGuard](https://drenosh.github.io/foldguard/) | Trace how repeat visits inflate test accuracy when a model encounters familiar patients. | [Patient-level validation](foldguard/) |
-| [SlotCraft](https://drenosh.github.io/slotcraft/) | Match waitlisted imaging requests to open slots and explore scheduling trade-offs. | [Constrained matching](slotcraft/) |
 | [MaskBench](https://drenosh.github.io/maskbench/) | Compare overlap and boundary errors on a synthetic image segmentation. | [Segmentation metrics](maskbench/) |
-| [ClaimLag](https://drenosh.github.io/claimlag/) | Estimate unpaid claims and reveal the effect of slower settlements. | [Chain-ladder projection](claimlag/) |
-| [PairLens](https://drenosh.github.io/pairlens/) | Compare two document classifiers on the same claims and test how label changes affect the result. | [Paired model evaluation](pairlens/) |
-| [StockTide](https://drenosh.github.io/stocktide/) | Trace test kits by lot and compare ordering policies under changing demand. | [Inventory simulation](stocktide/) |
 | [PulsePatch](https://drenosh.github.io/pulsepatch/) | Compare filtering methods on a wearable signal and inspect errors caused by motion. | [Signal processing](pulsepatch/) |
-| [VeilGrid](https://drenosh.github.io/veilgrid/) | Group synthetic visits and see how much detail survives a minimum group size. | [k-anonymity and optimization](veilgrid/) |
-| [Caliper](https://drenosh.github.io/caliper/) | Audit predicted appointment no-shows and uncover errors hidden by pooling two clinics. | [Probability calibration](caliper/) |
-| [RelayRun](https://drenosh.github.io/relayrun/) | Route a courier to six clinics under bridge closures and delivery deadlines. | [Shortest paths and optimization](relayrun/) |
-| [RingTrace](https://drenosh.github.io/ringtrace/) | Investigate a network of 40 insurance claims. Compare the precision and recall of a ten-claim shortlist with the automatic ranking. | [Graph analysis](ringtrace/) |
-| [ShiftLab](https://drenosh.github.io/shiftlab/) | Distribute four extra staff across a hospital and compare the queues with a baseline shift. | [Simulation and optimization](shiftlab/) |
 | [Rayloom](https://drenosh.github.io/rayloom/) | Reconstruct an image from parallel projections, then inspect the effect of noise and filtering. | [CT reconstruction](rayloom/) |
+
+### Insurance analytics
+
+| Project | Experiment | Source and tests |
+| --- | --- | --- |
+| [ClaimLag](https://drenosh.github.io/claimlag/) | Estimate unpaid claims and reveal the effect of slower settlements. | [Chain-ladder projection](claimlag/) |
+| [RingTrace](https://drenosh.github.io/ringtrace/) | Investigate a network of 40 insurance claims. Compare the precision and recall of a ten-claim shortlist with the automatic ranking. | [Graph analysis](ringtrace/) |
 
 ## Related repositories
 
