@@ -1,0 +1,43 @@
+*{box-sizing:border-box}
+body{width:min(1080px,93%);margin:auto;background:#0c1524;color:#eef5ff;font:16px/1.5 system-ui,sans-serif}
+header,footer,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid #2c415c;margin-bottom:28px;padding:18px 0}
+header strong{font-size:23px;letter-spacing:-1px;margin-right:auto}
+button,select,input,svg,summary{cursor:pointer}
+button,select{background:#213754;border:1px solid #3e5571;color:inherit;font:600 14px system-ui;border-radius:8px;padding:10px 13px;min-height:44px}
+button:hover{border-color:#69ded6}
+:focus-visible{outline:3px solid #ffb178;outline-offset:2px}
+#save,#apply{background:#69ded6;color:#0b242c}
+small,output,a,.legend{color:#69ded6}
+small{font:600 12px monospace;letter-spacing:1.3px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(36px,5vw,60px);letter-spacing:-.05em;line-height:1.08;margin:10px 0}
+h2{font-size:21px;letter-spacing:-.7px}
+p,footer,.stats{color:#b6c8df}
+section p,aside p,details p,footer,label,.legend,.stats{font-size:14px;margin-top:8px}
+.layout,.stats{display:grid;gap:16px}
+.stats{grid-template-columns:repeat(4,1fr);margin:24px 0 16px}
+.stats div,section,aside,details{padding:20px;border-radius:16px;background:#15253b;border:1px solid #2c415c;min-width:0}
+b{display:block;color:white;font-size:clamp(24px,3vw,34px);letter-spacing:-1.1px}
+#risk,.legend span:last-child{color:#ffb178}
+.layout{grid-template-columns:1.9fr 1fr;margin-bottom:16px}
+svg{width:100%;height:255px;display:block;margin:14px 0 0}
+.legend{justify-content:center;gap:16px;font-size:13px}
+label{display:block;margin:16px 0;font-weight:600}
+output{float:right}
+input,select,#apply{width:100%;display:block;accent-color:#69ded6;margin:6px 0 0}
+input{height:28px}
+#detail{padding:14px;background:#213754;border-radius:9px;font-size:15px}
+footer{padding:20px 0;flex-wrap:wrap}
+@media(max-width:800px){
+.layout{grid-template-columns:100%}
+.stats{grid-template-columns:1fr 1fr;gap:8px}
+.stats div,section,aside,details{padding:14px}
+}
+@media(max-width:470px){
+header{gap:5px}
+header strong{font-size:18px}
+button,select{font-size:13px;padding:7px}
+small{letter-spacing:.3px;font-size:11px}
+.stats,.legend{font-size:12px}
+}

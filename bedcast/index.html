@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BedCast · Capacity planning</title><link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body><header><strong>▥ BedCast</strong><button id="reset">Reset</button><button id="save">Export CSV</button></header>
+<main><small>HOSPITAL OPERATIONS &nbsp; / &nbsp; CAPACITY PLANNING</small>
+<h1>Will the ward have room?</h1>
+<p>Explore tomorrow’s bed demand for 24 current occupants and 10 possible arrivals.</p>
+<div class="stats" aria-live="polite">
+<div>Mean demand<b id="mean"></b></div><div>Shortage risk<b id="risk"></b></div>
+<div>Mean beds short<b id="short"></b></div><div>Target capacity<b id="needed"></b></div>
+</div>
+<div class="layout">
+<section><h2>Demand distribution</h2><p>Each bar shows the probability of one exact bed count.</p>
+<svg id="plot" role="img" aria-label="Demand probabilities by bed count"></svg>
+<div class="legend"><span>■ Within capacity</span><span>■ Shortage</span></div>
+<label>Inspect demand <output id="beds"></output><input id="inspect" type="range" min="12" max="34" value="27"></label>
+<div id="detail" role="status"></div></section>
+<aside><h2>Ward settings</h2>
+<label>Available beds <output id="count"></output><input id="capacity" type="range" min="12" max="34" value="26"></label>
+<label>Discharge slowdown <output id="delay"></output><input id="slow" type="range" min="0" max="60" step="5" value="0"></label>
+<label>Chance of a busy day <output id="busy"></output><input id="mix" type="range" min="0" max="100" step="5" value="20"></label>
+<label>Maximum shortage risk<select id="limit"><option value="1">1%</option><option value="5" selected>5%</option><option value="10">10%</option><option value="20">20%</option></select></label>
+<button id="apply">Use target capacity</button>
+<p id="advice"></p></aside>
+</div>
+<details><summary>How the calculation works</summary>
+<p>Twelve occupants stay for certain. The other twelve may leave. Slowdown reduces each discharge probability proportionally. A busy day adds 35 percentage points to the slowdown and increases each potential arrival probability by 45% of its remaining distance to one.</p>
+<p>Within each scenario the model combines independent yes/no events, then mixes the two distributions. Demand equal to capacity fits. Mean beds short includes days without a shortage. The target is the smallest capacity meeting your selected risk limit.</p>
+<p>This is one synthetic snapshot with invented probabilities. It ignores timing, staffing, unit specialization and transfers.</p></details>
+</main><footer>Educational model · Fictional data<a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/bedcast">Source and tests</a></footer>
+</body></html>

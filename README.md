@@ -21,6 +21,7 @@ I build interactive experiments in healthcare operations, medical imaging and AI
 
 | Project | Experiment | Source and tests |
 | --- | --- | --- |
+| [BedCast](https://drenosh.github.io/bedcast/) | Estimate the chance of running out of beds under uncertain arrivals and discharges. | [Occupancy distribution](bedcast/) |
 | [PathWeave](https://drenosh.github.io/pathweave/) | Reconstruct outpatient journeys and model shorter waits between steps. | [Process mining](pathweave/) |
 | [SlotCraft](https://drenosh.github.io/slotcraft/) | Match waitlisted imaging requests to open slots and explore scheduling trade-offs. | [Constrained matching](slotcraft/) |
 | [StockTide](https://drenosh.github.io/stocktide/) | Trace test kits by lot and compare ordering policies under changing demand. | [Inventory simulation](stocktide/) |
