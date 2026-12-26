@@ -8,7 +8,9 @@ function render(searched=false){
   const shift=+$('shift').value,tol=+$('tol').value,cut=+$('cut').value;
   data=field(shift,$('island').checked);
   const {target,scores,scan}=data;
-  const mask=scores.map(v=>v>=cut/100);
+  const raw=scores.map(v=>v>=cut/100);
+  const mask=$('clean').checked?MaskBench.largest(raw,n):raw;
+  $('removed').textContent=$('clean').checked?raw.filter((v,i)=>v&&!mask[i]).length+' pixels removed after thresholding.':'Showing all predicted regions.';
   const m=compare(target,mask,n,tol);
   $('t').textContent=cut+'%';
   $('x').textContent=shift+' px';
@@ -29,7 +31,7 @@ function render(searched=false){
   $('tip').textContent=searched?'Best of 17 cutoffs on this slice. Try changing the shift and searching again.':'Toggle the distant patch. Compare the change in Dice with the change in worst gap.';
 }
 for(const el of document.querySelectorAll('input,select'))el.oninput=()=>render();
-$('best').onclick=()=>{$('cut').value=best(data).t;render(true);};
+$('best').onclick=()=>{$('cut').value=best(data,$('clean').checked).t;render(true);};
 $('reset').onclick=()=>{
   for(const el of document.querySelectorAll('input')){el.value=el.defaultValue;el.checked=el.defaultChecked;}
   $('view').selectedIndex=0;render();

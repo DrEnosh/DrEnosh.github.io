@@ -43,17 +43,39 @@ const MaskBench=(()=>{
       surface:ds.length?ds.filter(d=>d<=tolerance).length/ds.length:Number(!a.length&&!b.length),
       worst:ds.length?Math.max(...ds):null};
   }
-  function best({target,scores}){
+  // Flood fill with four-neighbor connectivity. Retain the first component on ties.
+  function largest(mask,width){
+    const seen=new Uint8Array(mask.length);
+    let winner=[];
+    for(let i=0;i<mask.length;i++){
+      if(!mask[i]||seen[i])continue;
+      const queue=[i];
+      seen[i]=1;
+      for(let j=0;j<queue.length;j++){
+        const p=queue[j],x=p%width;
+        for(const q of [p-width,p+width,x?p-1:-1,x<width-1?p+1:-1]){
+          if(mask[q]&&!seen[q]){seen[q]=1;queue.push(q);}
+        }
+      }
+      if(queue.length>winner.length)winner=queue;
+    }
+    const out=Array(mask.length).fill(false);
+    for(const p of winner)out[p]=true;
+    return out;
+  }
+  function best({target,scores},clean=false){
     const total=target.filter(Boolean).length;
     let winner={dice:-1};
     for(let t=10;t<=90;t+=5){
       let hit=0,count=0;
-      scores.forEach((s,i)=>{if(s>=t/100){count++;if(target[i])hit++;}});
+      const mask=scores.map(s=>s>=t/100);
+      const pred=clean?largest(mask,n):mask;
+      pred.forEach((v,i)=>{if(v){count++;if(target[i])hit++;}});
       const dice=2*hit/(total+count);
       if(dice>winner.dice)winner={dice,t};
     }
     return winner;
   }
-  return {n,field,edge,compare,best};
+  return {n,field,edge,compare,best,largest};
 })();
 if(typeof module!=='undefined')module.exports=MaskBench;

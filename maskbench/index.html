@@ -23,10 +23,12 @@
 <label>Horizontal shift <output id="x"></output><input type="range" min="-12" max="12" value="3" id="shift"></label>
 <label>Boundary tolerance <output id="r"></output><input type="range" min="0" max="6" value="2" id="tol"></label>
 <label class="check"><input type="checkbox" checked id="island"> Add a distant false positive</label>
+<label class="check"><input type="checkbox" id="clean"> Keep only the largest region</label>
+<p id="removed" aria-live="polite"></p>
 <button id="best">Find highest Dice</button>
 <p id="tip" role="status"></p>
 </section></div></div>
 <details><summary>How to read the scores</summary>
 <p>Dice measures area overlap. Boundary match is the fraction of outline pixels within tolerance of the other outline, counting both directions. Worst gap is the largest nearest-outline distance in pixels. A tiny isolated patch can change this distance dramatically.</p>
-<p>Search tries all 17 cutoffs against the same reference. The score field is generated with a formula. This exercise has no clinical use.</p></details>
+<p>The optional filter keeps one region connected horizontally or vertically. It can remove valid smaller structures. The Scores view stays unfiltered. Search tries all 17 cutoffs against the same reference. The score field is generated with a formula. This exercise has no clinical use.</p></details>
 </main><footer>Synthetic data only<a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/maskbench">Source and tests</a></footer></body></html>

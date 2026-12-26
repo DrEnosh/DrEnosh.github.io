@@ -27,3 +27,22 @@ test('search agrees with recomputing each mask',()=>{
     if(t===winner.t)assert.equal(m.dice,winner.dice);
   }
 });
+
+test('component filter respects row edges, diagonal separation and tied sizes',()=>{
+  const {largest}=require('./engine');
+  assert.deepEqual(largest([0,0,1,1,0,0],3),[false,false,true,false,false,false]);
+  assert.deepEqual(largest([1,0,0,1],2),[true,false,false,false]);
+  assert.deepEqual(largest([0,0],2),[false,false]);
+});
+test('filtered cutoff search agrees with direct scores and leaves the field unchanged',()=>{
+  const {largest}=require('./engine');
+  const f=field(3,true),snapshot=f.scores.slice();
+  const winner=best(f,true);
+  const scores=Array.from({length:17},(_,i)=>{
+    const mask=largest(f.scores.map(s=>s>=(10+5*i)/100),n);
+    return compare(f.target,mask,n,2).dice;
+  });
+  assert.equal(winner.dice,Math.max(...scores));
+  assert.equal(winner.t,10+5*scores.indexOf(winner.dice));
+  assert.deepEqual(f.scores,snapshot);
+});
