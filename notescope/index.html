@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NoteScope · Search evaluation</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><strong><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M19 19l9 9M7 10h10M7 14h6"/></svg>NoteScope</strong>
+<button id="reset">Reset</button><button id="save">Export CSV</button></header>
+<main>
+<small>RETRIEVAL LAB &nbsp; / &nbsp; 16 SYNTHETIC NOTES</small>
+<h1>Did search find the right handoff?</h1>
+<p>Compare two ranking methods against four labeled tasks. Inspect why a keyword match can miss the intent.</p>
+<div class="controls">
+<label>Search terms<select id="query"></select></label>
+<label>Review depth<select id="k"><option value="1">Top 1</option><option value="2" selected>Top 2</option><option value="3">Top 3</option><option value="4">Top 4</option><option value="5">Top 5</option></select></label>
+<label for="b">BM25 length penalty <output id="weight"></output><input id="b" type="range" min="0" max="100" step="5" value="75"></label>
+</div>
+<div class="layout">
+<section>
+<small>SELECTED TASK</small>
+<h2 id="goal"></h2>
+<div class="switch"><button id="bm25">BM25</button><button id="count">Word count</button></div>
+<p id="summary" role="status"></p>
+<div id="results"></div>
+<h3 id="missing"></h3><div id="misses"></div>
+</section>
+<aside><small>ALL FOUR TASKS</small>
+<h2>Benchmark</h2>
+<div id="metrics"></div>
+<p>Mean recall measures the share of relevant notes found per task. MRR averages the reciprocal rank of the first relevant note. A miss scores zero. Both stop at the review depth.</p>
+<h3>Try a harder search</h3>
+<p>Select <b>monitor pickup</b>. Is the word “monitor” a device or an action? Look for the relevant note with no matching words.</p>
+<details><summary>How scores work</summary>
+<p>Word count adds occurrences of the search terms. BM25 gives more weight to uncommon words and diminishing returns to repetition. Increase the length penalty to favor shorter notes. Each term’s score appears below its note.</p>
+<p>Only exact word matches enter the ranking. Ties favor lower note IDs. Compare ranks across methods, as scores use different scales. Values are rounded for display.</p></details>
+</aside>
+</div>
+</main>
+<footer>Fictional tasks · Educational use only<a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/notescope">Source and tests ↗</a></footer>
+</body></html>
