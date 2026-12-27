@@ -32,6 +32,15 @@ const ClaimLag=(()=>{
     const actual=full.reduce((s,r)=>s+r.at(-1),0);
     return {...fit,full,rows,actual,error:fit.ultimate-actual};
   }
-  return {months,generate,estimate,run};
+  function backtest(slow,cutoff){
+    if(!Number.isInteger(cutoff)||cutoff<6||cutoff>8)throw RangeError('Unsupported cutoff');
+    return [8,4,2].map(window=>{
+      const errors=[];
+      for(let month=6;month<=cutoff;month++)errors.push(run(slow,month,window).error);
+      const mae=errors.reduce((sum,e)=>sum+Math.abs(e),0)/errors.length;
+      return {window,errors,mae};
+    });
+  }
+  return {months,generate,estimate,run,backtest};
 })();
 if(typeof module!=='undefined')module.exports=ClaimLag;

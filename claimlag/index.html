@@ -26,6 +26,12 @@
 <div id="path"></div>
 <p id="hint"></p>
 </aside></div>
+<section id="history" hidden>
+<h2>Backtest by cutoff</h2>
+<p>Each column rebuilds the estimate using only data through that month. A minus sign means the estimate was low. MAE is the mean absolute error across the displayed months. All amounts in ₹ thousands.</p>
+<table aria-label="Signed errors by history window and cutoff"><thead id="headings"></thead><tbody id="runs"></tbody></table>
+<p>Cutoffs share claims. These results are descriptive and do not measure independent performance.</p>
+</section>
 <details><summary>How the chain ladder works</summary>
 <p>Each step divides the sum of later payments by the sum of earlier payments for the same eligible rows. Both cells must already be known. Multiply the last observed value by each remaining factor to estimate the final total.</p>
 <p>Switch between stable and slow payments to see how the method depends on past patterns. Changing settings hides the outcome. Export includes actual future payments only when revealed. Displayed amounts are rounded independently.</p></details>

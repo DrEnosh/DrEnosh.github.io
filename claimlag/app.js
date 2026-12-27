@@ -16,7 +16,21 @@ function inspect(i){
   }).join('');
   $('hint').textContent=shown?'Final paid for '+months[i]+' was '+money(result.full[i][5])+'.':'Select a month in the grid to trace its calculation. A pair is a row with both months observed.';
 }
+function historyTable(){
+  $('history').hidden=!shown;
+  $('headings').replaceChildren();
+  $('runs').replaceChildren();
+  if(!shown)return;
+  const cut=Number($('cut').value);
+  const metrics=ClaimLag.backtest($('pattern').value==='slow',cut);
+  $('headings').innerHTML='<tr><th>Pairs</th>'+months.slice(5,cut).map(m=>'<th>'+m+'</th>').join('')+'<th>MAE</th></tr>';
+  $('runs').innerHTML=metrics.map(r=>
+    '<tr class="'+(r.window===Number($('window').value)?'chosen':'')+'"><th scope="row">'+
+    (r.window===8?'All':r.window)+'</th>'+r.errors.map(e=>'<td>'+e.toFixed(1)+'</td>').join('')+
+    '<td>'+r.mae.toFixed(1)+'</td></tr>').join('');
+}
 function render(){
+  historyTable();
   result=run($('pattern').value==='slow',+$('cut').value,+$('window').value);
   const {paid,pending,ultimate,rows,projections,error}=result;
   $('paid').textContent=money(paid);

@@ -34,3 +34,22 @@ test('slower payments alter timing but preserve final amounts',()=>{
   assert.equal(Math.round(a.pending),906);
   assert.ok(Math.abs(a.error)>Math.abs(b.error));
 });
+
+test('backtest rebuilds each historical triangle and averages absolute errors',()=>{
+  const {backtest}=require('./engine');
+  for(const slow of [true,false])for(const cut of [6,7,8]){
+    const results=backtest(slow,cut);
+    assert.deepEqual(results.map(r=>r.window),[8,4,2]);
+    for(const {window,errors,mae} of results){
+      assert.equal(errors.length,cut-5);
+      let total=0;
+      errors.forEach((e,i)=>{
+        const r=run(slow,6+i,window);
+        assert.equal(e,r.ultimate-r.actual);
+        total+=Math.abs(e);
+      });
+      assert.equal(mae,total/errors.length);
+    }
+  }
+  assert.throws(()=>backtest(false,5),RangeError);
+});

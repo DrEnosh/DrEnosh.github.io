@@ -62,3 +62,8 @@ b{font-size:16px}
 header i{display:none}
 select{font-size:12px}
 }
+#history{margin-bottom:16px}
+#history table{width:100%;border-collapse:collapse;font-size:clamp(12px,2vw,16px);margin:14px 0;text-align:right;font-variant-numeric:tabular-nums}
+#history th,#history td{border-bottom:1px solid #deded5;padding:9px 2px}
+#history th:first-child{text-align:left}
+#history .chosen{background:#deeee6;color:#164841}
