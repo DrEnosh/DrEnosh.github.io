@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MixShift · Claims analytics</title><link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body><header><strong>◩ MixShift</strong><button id="reset">Reset</button><button id="save">Export CSV</button></header>
+<main><small>INSURANCE ANALYTICS &nbsp; / &nbsp; CASE MIX</small>
+<h1>Why did denials rise?</h1>
+<p>Two fictional periods, 10,000 claims each. Separate changes in denial rates from changes in the kinds of claims received.</p>
+<div class="layout">
+<aside><h2>Period B</h2>
+<label for="share">Inpatient share <output id="s"></output><input type="range" id="share" min="5" max="95" value="70"></label>
+<label for="out">Outpatient denial rate <output id="o"></output><input type="range" id="out" min="0" max="40" value="4"></label>
+<label for="in">Inpatient denial rate <output id="i"></output><input type="range" id="in" min="0" max="40" value="16"></label>
+<button id="match">Use period A’s mix</button><p id="breakpoint"></p></aside>
+<section><div class="row"><h2>Overall denial rate</h2><strong id="delta"></strong></div>
+<div id="books"></div><div class="legend"><span>■ Outpatient</span><span>■ Inpatient</span></div>
+<table><thead><tr><th>Claim type</th><th>A rate</th><th>B rate</th><th>Change</th></tr></thead><tbody id="rates"></tbody></table>
+<p id="story" role="status"></p></section></div>
+<section><h2>Where the change comes from</h2>
+<p>Contributions in percentage points (pp). The two effects add up to the overall change.</p>
+<div id="effects"></div><p id="standard"></p></section>
+<details><summary>Calculation and assumptions</summary>
+<p>The width of each colored segment represents its share of claims. Each overall rate is a weighted average. The mix effect multiplies each change in share by its average denial rate across periods. The rate effect multiplies each change in denial rate by its average share. Both effects sum across categories.</p>
+<p>The fixed-mix calculation instead uses A’s shares with B’s rates. The two approaches handle simultaneous changes differently. Neither identifies a cause. All numbers are synthetic.</p></details>
+</main><footer>Educational simulation<a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/mixshift">Source and tests</a></footer>
+</body></html>
