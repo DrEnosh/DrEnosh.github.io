@@ -26,3 +26,18 @@ test('the independent spike is outside the incident and no incident differs from
   assert.equal(run('stable',7,.5).signal.delay,null);
   assert.equal(run('ramp',7,.5).signal.delay,24);
 });
+test('batch counts affected feeds once and excludes misses from delay',()=>{
+  const {trials}=require('./engine');
+  const batch=trials('step',7,.5);
+  assert.deepEqual(batch.spike,{detected:84,medianDelay:3,outside:90});
+  const feeds=Array.from({length:100},(_,i)=>run('step',7,.5,1001+i));
+  const times=feeds.map(f=>f.signal.alerts.find(t=>t>=60&&t<100)).sort((a,b)=>a-b);
+  assert.equal(batch.signal.medianDelay,(times[49]+times[50])/2-60);
+  assert.equal(batch.signal.detected,100);
+  assert.equal(batch.signal.outside,feeds.filter(f=>f.signal.alerts.some(t=>t<60||t>=100)).length);
+});
+test('batch distinguishes stable feeds from thresholds that miss every incident',()=>{
+  const {trials}=require('./engine');
+  assert.deepEqual(trials('stable',7,.5).signal,{detected:null,medianDelay:null,outside:35});
+  assert.deepEqual(trials('step',1e6,.5).signal,{detected:0,medianDelay:null,outside:0});
+});

@@ -25,6 +25,11 @@
 <tbody id="report"></tbody></table>
 <p>Delay starts at incident onset. Each rule counts every alert, including repeats. Both ignore the first 30 minutes while learning the baseline.</p>
 </section>
+<section><h2>Across 100 more feeds</h2>
+<p>Same scenario and settings, different noise. Counts show feeds with at least one alert in each period. A feed can appear in both columns.</p>
+<table><thead><tr><th>Rule</th><th>During incident</th><th>Outside incident</th><th>Median delay</th></tr></thead>
+<tbody id="trials"></tbody></table>
+<p>Median delay includes detections only. Every feed contains the unrelated spike. These simulations cannot predict real alert rates.</p></section>
 <details><summary>How to interpret the chart</summary>
 <p>The first half hour sets a median and a robust scale from the median absolute deviation. The orange rule fires at three scale units above baseline. The purple rule tracks a running sum of standardized deviation minus the allowance, floored at zero. At or above the threshold it alerts and resets before the next sample.</p>
 <p>The 08:45 spike is unrelated to the incident. In the two slowdown scenarios the shaded interval runs from 09:00 through 09:39. The detectors see only latency. Incident labels are used for scoring.</p></details>

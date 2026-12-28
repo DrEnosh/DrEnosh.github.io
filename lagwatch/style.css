@@ -43,3 +43,4 @@ h2{font-size:18px}
 small{letter-spacing:.25px}
 table,.legend{font-size:12px}
 }
+section+section{margin-top:16px}

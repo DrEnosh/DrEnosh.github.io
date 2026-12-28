@@ -41,11 +41,24 @@ const LagWatch=(()=>{
     return {alerts,outside:alerts.filter(i=>!truth[i].incident).length,
       delay:start<0?null:first===undefined?Infinity:first-start};
   }
-  function run(pattern,h,k){
-    const truth=generate(pattern);
+  function run(pattern,h,k,seed=128){
+    const truth=generate(pattern,seed);
     const fit=detect(truth.map(x=>x.seconds),h,k);
     return {...fit,truth,signal:assess(fit.rows,truth,'signal'),spike:assess(fit.rows,truth,'spike')};
   }
-  return {warmup,generate,baseline,detect,assess,run};
+  function trials(pattern,h,k){
+    const feeds=Array.from({length:100},(_,i)=>run(pattern,h,k,1001+i));
+    function summarize(key){
+      const results=feeds.map(feed=>feed[key]);
+      const delays=results.map(r=>r.delay).filter(Number.isFinite);
+      return {
+        detected:results[0].delay===null?null:delays.length,
+        medianDelay:delays.length?median(delays):null,
+        outside:results.filter(r=>r.outside>0).length
+      };
+    }
+    return {spike:summarize('spike'),signal:summarize('signal')};
+  }
+  return {warmup,generate,baseline,detect,assess,run,trials};
 })();
 if(typeof module!=='undefined')module.exports=LagWatch;

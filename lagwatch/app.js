@@ -42,6 +42,11 @@ function update(){
   $('allow').textContent=num('k').toFixed(1);
   $('base').textContent='Baseline median '+data.center.toFixed(2)+' s · Scale '+data.scale.toFixed(2)+' s';
   $('hint').textContent='Try raising the allowance. A larger value removes more of each deviation before it can accumulate.';
+  const batch=LagWatch.trials($('pattern').value,num('h'),num('k'));
+  $('trials').innerHTML=[['Single',batch.spike],['CUSUM',batch.signal]].map(([name,r])=>{
+    const delay=r.medianDelay===null?'—':r.medianDelay+' min';
+    return '<tr><th>'+name+'</th><td>'+(r.detected??'—')+'</td><td>'+r.outside+'</td><td>'+delay+'</td></tr>';
+  }).join('');
   alerts=[...new Set([...data.signal.alerts,...data.spike.alerts])].sort((a,b)=>a-b);
   $('next').disabled=!alerts.length;
   $('report').innerHTML=[['Single',data.spike],['CUSUM',data.signal]].map(([name,r])=>{
