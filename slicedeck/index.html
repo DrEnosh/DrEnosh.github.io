@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SliceDeck · Volume explorer</title><link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body><header><strong>▱ SliceDeck</strong><button id="reset">Reset</button><button id="bead">Find bead</button></header>
+<main><small>IMAGING LAB &nbsp; / &nbsp; SYNTHETIC PHANTOM</small>
+<h1>What falls between slices?</h1>
+<p>Explore one volume in three planes. Tap a view or move the sliders to inspect the same point from every angle.</p>
+<div class="settings">
+<label>Slice spacing<select id="spacing"><option>1</option><option>3</option><option selected>6</option><option>12</option><option>16</option></select></label>
+<label>Resampling<select id="method"><option value="linear">Linear</option><option value="nearest">Nearest</option></select></label>
+<label>Display<select id="mode"><option value="scan">Reconstruction</option><option value="error">Absolute error</option></select></label>
+</div>
+<div class="planes">
+<section><h2>Axial <span id="l0"></span></h2><canvas id="p0" width="388" height="388" aria-label="Axial view, X across and Y down"></canvas><div id="m0"></div></section>
+<section><h2>Coronal <span id="l1"></span></h2><canvas id="p1" width="388" height="388" aria-label="Coronal view, X across and Z down"></canvas><div id="m1"></div></section>
+<section><h2>Sagittal <span id="l2"></span></h2><canvas id="p2" width="388" height="388" aria-label="Sagittal view, Y across and Z down"></canvas><div id="m2"></div></section>
+</div>
+<div class="sliders">
+<label for="x">X <output id="vx"></output><input id="x" type="range" min="0" max="96" value="63"></label>
+<label for="y">Y <output id="vy"></output><input id="y" type="range" min="0" max="96" value="47"></label>
+<label for="z">Z <output id="vz"></output><input id="z" type="range" min="0" max="96" value="54"></label>
+</div>
+<p id="probe" role="status"></p>
+<p>Try spacing 12 at the bead. Both neighboring slices miss it. Switch to absolute error to see where detail was lost. Brighter orange means larger errors.</p>
+<details><summary>How to read these views</summary>
+<p>Coordinates run from 0 to 96 in grid units. Spacing gives the distance between sampled Z planes. The crosshair marks the selected position. Each view reports mean absolute error (MAE) against the dense reference over its whole plane, before display rounding. All intensities use a 0–255 scale.</p>
+<p>Nearest takes one measured slice. Linear blends the two surrounding slices. Neither can recover a structure missed entirely. This geometric model has no clinical interpretation.</p></details></main>
+<footer>Offline · Synthetic data<a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/slicedeck">Source and tests ↗</a></footer></body></html>

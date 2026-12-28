@@ -1,0 +1,40 @@
+*{box-sizing:border-box}
+body{margin:auto;background:#0b1016;color:#eef5fc;font:16px/1.55 system-ui,sans-serif;width:min(1120px,92%);color-scheme:dark}
+header,footer,h2{display:flex;align-items:center;gap:10px;justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid #2a3541;margin-bottom:28px}
+header strong{margin-right:auto;letter-spacing:-.8px;font-size:22px}
+select,button{font:600 14px system-ui;color:#eef5fc;background:#1c2835;border:1px solid #394957;border-radius:9px;padding:0 13px;min-height:44px}
+select,button,input,summary{cursor:pointer}
+button:hover,select:hover{border-color:#75efdb}
+:focus-visible{outline:3px solid #ffae70;outline-offset:3px}
+#bead{background:#83f2dc;color:#06251e}
+small,section div,#probe{font:14px/1.6 monospace;white-space:pre-wrap}
+small{letter-spacing:1.5px;font-size:12px}
+small,output,span,a,summary{color:#83f2dc}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.05em;line-height:1.06;margin:10px 0}
+p,footer,section div,label{color:#b5c4d3}
+.settings,.planes,.sliders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0}
+select,input{width:100%;display:block;margin-top:6px;accent-color:#83f2dc}
+input{height:35px;margin-inline:0}
+label,footer{font-size:14px}
+section,details,#probe{padding:15px;background:#131d27;border:1px solid #283848;border-radius:15px}
+h2{font-size:18px}
+span{font:15px monospace}
+canvas{width:100%;height:auto;display:block;margin:12px 0;cursor:crosshair;border-radius:8px}
+output{float:right}
+#probe{margin-bottom:15px;border-left:3px solid #83f2dc}
+details{margin-top:18px}
+details p{margin-top:12px;font-size:14px}
+footer{padding:22px 0;flex-wrap:wrap}
+@media(max-width:760px){
+.settings,.planes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.settings label:last-child,.planes section:first-child{grid-column:1/-1}
+.planes section:first-child canvas{max-width:390px;margin:10px auto}
+section{padding:9px}
+section div,span,small{font-size:11px;letter-spacing:0}
+h2{font-size:14px}
+.sliders{gap:12px;margin:14px 0}
+header strong{font-size:18px}
+button,select{padding:0 8px;font-size:13px}
+}

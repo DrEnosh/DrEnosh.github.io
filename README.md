@@ -33,6 +33,7 @@ I build interactive experiments in healthcare operations, medical imaging and AI
 
 | Project | Experiment | Source and tests |
 | --- | --- | --- |
+| [SliceDeck](https://drenosh.github.io/slicedeck/) | Explore linked scan planes and measure detail lost between slices. | [Volume resampling](slicedeck/) |
 | [GradePair](https://drenosh.github.io/gradepair/) | Compare image-quality ratings and explore how grade frequency affects agreement. | [Weighted kappa and bootstrap](gradepair/) |
 | [AlignLab](https://drenosh.github.io/alignlab/) | Measure how a misplaced landmark affects alignment at an independent target. | [Rigid registration](alignlab/) |
 | [MaskBench](https://drenosh.github.io/maskbench/) | Compare overlap and boundary errors on a synthetic image segmentation. | [Segmentation metrics](maskbench/) |
