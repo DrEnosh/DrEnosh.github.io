@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TurnPlan · Room sequencing</title><link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body><header><strong>◫ TurnPlan</strong><button id="reset">Reset</button><button id="save">Export CSV</button></header>
+<main><small>HOSPITAL OPERATIONS &nbsp; / &nbsp; SINGLE ROOM</small>
+<h1>Which booking goes first?</h1>
+<p>Six fictional procedures share one room and three equipment kits. Explore how grouping similar bookings affects the finish time and who starts late.</p>
+<div class="controls">
+<label for="extra">Kit change <output id="cost"></output><input id="extra" type="range" min="0" max="25" value="10"></label>
+<label for="weight">Late start weight <output id="factor"></output><input id="weight" type="range" min="0" max="4" value="0.25" step="0.25"></label>
+<label>Fix first booking<select id="first"><option value="">Any booking</option></select></label>
+</div>
+<section>
+<div class="line"><h2>Room timeline</h2><small id="checked"></small></div>
+<div class="legend"><span>Blue kit</span><span>Gold kit</span><span>Rose kit</span><span>Turnover</span><span>Idle</span></div>
+<div id="plans"></div>
+<p role="status" id="summary"></p>
+<p>Each gap includes 5 minutes of turnover plus any kit change. Idle time appears when the next booking is unavailable. Select a booking letter to compare its start times.</p>
+</section>
+<section><h2>Booking comparison</h2>
+<p id="detail"></p>
+<table><thead><tr><th>ID</th><th>Ready</th><th>Target</th><th>Original</th><th>Best</th><th>Late<br>min¹</th></tr></thead><tbody id="rows"></tbody></table>
+<p>¹ Minutes past target in the best order. Starting early is allowed once ready. All times are on the same day.</p></section>
+<details><summary>How the search works</summary>
+<p>Every allowed order starts as early as possible from 08:00. Score equals minutes to finish plus the late start weight times total minutes past targets. Lower is better. Ties favor less lateness, then alphabetical order. A fixed first booking also moves to the front of the original list for comparison.</p>
+<p>Set weight to zero to prioritize finishing early. Increase it to see whether extra kit changes reduce late starts. This fictional example omits staffing, patient priorities, breaks and uncertainty.</p></details>
+</main><footer>Simulation only<a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/turnplan">Source and tests ↗</a></footer>
+</body></html>
