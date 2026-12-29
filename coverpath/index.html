@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoverPath · Claim ledger</title><link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body><header><strong>◒ CoverPath</strong><button id="reset">Reset</button><button id="save">Export CSV</button></header>
+<main><small>INSURANCE ANALYTICS &nbsp; / &nbsp; BENEFIT SIMULATOR</small>
+<h1>Who pays the next claim?</h1>
+<p>Follow six fictional claims across a plan renewal. Change the rules or a claim amount to see how the split shifts. All amounts are invented credits.</p>
+<div class="rules">
+<label for="ded">Deductible <output id="d"></output><input type="range" id="ded" min="0" max="2000" step="100" value="1000"></label>
+<label for="share">Member share <output id="s"></output><input type="range" id="share" min="0" max="100" step="5" value="20"></label>
+<label for="cap">Member cap <output id="c"></output><input type="range" id="cap" min="2000" max="6000" step="100" value="2500"></label>
+<label>Rule period<select id="period"><option value="january">January reset</option><option value="continuous">One period</option></select></label>
+</div>
+<div class="totals" id="totals" role="status"></div>
+<div class="layout">
+<section><h2>Claim ledger</h2>
+<p>Choose a row to inspect the calculation. Bar lengths use the largest claim as the scale.</p>
+<div class="key"><span>Deductible</span><span>Member share</span><span>Plan</span></div>
+<div id="ledger"></div></section>
+<aside><small>CLAIM DETAIL</small><h2 id="title"></h2>
+<label for="amount">Allowed amount <output id="a"></output><input id="amount" type="range" min="0" max="9000" step="50" value="3000"></label>
+<div id="calc"></div>
+<p id="reason" role="status"></p></aside></div>
+<section class="compare"><h2>What does renewal change?</h2><p id="compare"></p></section>
+<details><summary>Rules and assumptions</summary>
+<p>At the start of a period the member covers the deductible first. The member then pays the selected percentage of the remaining amount, rounded to the nearest credit with halves up. Both payments count toward the member cap. The plan pays the balance.</p>
+<p>January reset starts fresh before the fifth claim. One period carries the balances across all six claims. This fictional contract has no premiums, exclusions, network rules or family limits. It cannot estimate real benefits.</p></details>
+</main><footer>Synthetic data only<a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/coverpath">Source and tests ↗</a></footer>
+</body></html>

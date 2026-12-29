@@ -46,6 +46,7 @@ I build interactive experiments in healthcare operations, medical imaging and AI
 
 | Project | Experiment | Source and tests |
 | --- | --- | --- |
+| [CoverPath](https://drenosh.github.io/coverpath/) | Follow claim payments through deductibles, cost sharing and annual caps. | [Benefit simulation](coverpath/) |
 | [MixShift](https://drenosh.github.io/mixshift/) | Separate the effects of claim mix and category rates on overall denials. | [Rate standardization](mixshift/) |
 | [ClaimLag](https://drenosh.github.io/claimlag/) | Estimate unpaid claims and reveal the effect of slower settlements. | [Chain-ladder projection](claimlag/) |
 | [RingTrace](https://drenosh.github.io/ringtrace/) | Investigate a network of 40 insurance claims. Compare the precision and recall of a ten-claim shortlist with the automatic ranking. | [Graph analysis](ringtrace/) |

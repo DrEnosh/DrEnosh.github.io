@@ -1,0 +1,60 @@
+*{box-sizing:border-box}
+body{margin:auto;width:min(1060px,93%);background:#f7f5ed;color:#182f2f;font:16px/1.5 system-ui,sans-serif}
+header,footer,.line,.key,.track{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:19px 0;border-bottom:1px solid #d6d7cd;margin-bottom:26px}
+header strong{margin-right:auto;letter-spacing:-1px;font-size:23px}
+button,input,select,summary{cursor:pointer}
+button,select{font:600 14px system-ui;background:#fffefa;color:inherit;border:1px solid #cbd4cd;border-radius:9px;min-height:44px;padding:0 13px}
+button:hover,select:hover{border-color:#137269}
+:focus-visible{outline:3px solid #d55c27;outline-offset:2px}
+#save,.totals{background:#123f3e;color:#fffefa}
+small,a,output{color:#14675f}
+small{font:600 12px monospace;letter-spacing:1px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(39px,6vw,63px)/1.08 Georgia,serif;letter-spacing:-.05em;margin:10px 0}
+h2{font-size:22px;letter-spacing:-.6px}
+p,footer{color:#51615e}
+.totals,.layout,.rules{display:grid;gap:16px}
+.rules{grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 14px}
+.totals{grid-template-columns:repeat(3,1fr);border-radius:16px;padding:18px 24px;margin-bottom:16px;color:#c5e9dc}
+.totals strong{display:block;font-size:clamp(22px,3vw,32px);color:white;letter-spacing:-1px}
+.layout{grid-template-columns:1.3fr 1fr;align-items:start}
+section,aside,details{padding:21px;border:1px solid #e2dfd5;background:#fffefa;border-radius:16px;min-width:0}
+label,.totals,footer,section p,details p,#calc,#reason{font-size:14px}
+label{font-weight:600;display:block}
+output{float:right}
+select,input{display:block;width:100%;height:44px;margin:6px 0 0;accent-color:#126e62}
+section p,details p{margin-top:8px}
+.key{justify-content:flex-start;flex-wrap:wrap;font-size:13px;margin:16px 0 10px}
+.key span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px}
+.key span:first-child:before,i:first-child{background:#e38a46}
+.key span:nth-child(2):before,i:nth-child(2){background:#8260b8}
+.key span:last-child:before,i:last-child{background:#18786e}
+#ledger button{width:100%;display:block;padding:10px 12px;margin-top:6px;border-color:transparent}
+#ledger [aria-pressed=true]{background:#e6f5ee;border-color:#18786e}
+.track{height:12px;background:#edece5;gap:0;justify-content:start;overflow:hidden;border-radius:5px;margin-top:6px}
+i{height:100%}
+aside label,.compare,details{margin-top:16px}
+#calc .line{padding:9px 0;border-bottom:1px solid #e7e5db}
+#calc .line:nth-child(5),#calc .line:nth-child(6){font-weight:700;color:#135b51}
+#reason{background:#fff0dc;color:#743b16;border-radius:10px;margin-top:15px;padding:12px}
+footer{padding:19px 0;flex-wrap:wrap}
+@media(max-width:790px){
+.rules{grid-template-columns:1fr 1fr}
+.layout{grid-template-columns:100%}
+}
+@media(max-width:520px){
+header{gap:6px}
+header strong{font-size:18px}
+button,select{font-size:13px;padding:0 8px}
+section,aside,details,.totals{padding:14px}
+.rules,.totals{gap:10px}
+label,.totals,.key{font-size:12px}
+.totals strong{font-size:21px}
+small{letter-spacing:.3px;font-size:11px}
+#ledger button{padding:10px 6px}
+}
+@media(max-width:390px){
+.rules{grid-template-columns:100%;gap:6px}
+.rules input{margin-top:0;height:34px}
+}
