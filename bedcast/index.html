@@ -24,6 +24,13 @@
 <button id="apply">Use target capacity</button>
 <p id="advice"></p></aside>
 </div>
+<section class="breakdown"><h2>When beds run short</h2>
+<p>Compare the chance of a shortage within each type of day with the mix of days among shortages.</p>
+<dl><div><dt>Risk on an ordinary day</dt><dd id="ordinaryRisk"></dd></div>
+<div><dt>Risk on a busy day</dt><dd id="busyRisk"></dd></div>
+<div><dt>Busy days among shortages</dt><dd id="busyShare"></dd></div>
+<div><dt>Mean beds short on shortage days</dt><dd id="severity"></dd></div></dl>
+<p id="explain" role="status"></p></section>
 <details><summary>How the calculation works</summary>
 <p>Twelve occupants stay for certain. The other twelve may leave. Slowdown reduces each discharge probability proportionally. A busy day adds 35 percentage points to the slowdown and increases each potential arrival probability by 45% of its remaining distance to one.</p>
 <p>Within each scenario the model combines independent yes/no events, then mixes the two distributions. Demand equal to capacity fits. Mean beds short includes days without a shortage. The target is the smallest capacity meeting your selected risk limit.</p>

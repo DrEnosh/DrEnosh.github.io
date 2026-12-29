@@ -35,6 +35,13 @@ function render(){
   $('mean').textContent=result.mean.toFixed(2);
   $('risk').textContent=pct(result.overflow);
   $('short').textContent=result.shortfall.toFixed(2);
+  $('ordinaryRisk').textContent=pct(result.ordinaryRisk);
+  $('busyRisk').textContent=pct(result.busyRisk);
+  $('busyShare').textContent=result.busyShare===null?'—':pct(result.busyShare);
+  $('severity').textContent=result.severity===null?'—':result.severity.toFixed(2);
+  $('explain').textContent=result.busyShare===null?
+    'No shortages are possible at this capacity. Conditional results are undefined.':
+    'Busy days make up '+num('mix')+'% of all days and '+pct(result.busyShare)+' of shortage days. The two scenario risks above apply even when testing a scenario with zero weight.';
   $('needed').textContent=result.needed+' beds';
   $('advice').textContent=capacity>=result.needed?'This setting meets the risk limit.':
     'Add '+beds(result.needed-capacity)+' to meet the model’s risk limit.';

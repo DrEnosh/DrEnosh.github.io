@@ -16,6 +16,10 @@ Within each scenario, stays and admissions are independent Bernoulli events. Sta
 
 Shortage risk sums mass strictly above capacity. Mean beds short averages positive excess across all outcomes, including days with zero excess. A reverse tail scan finds the smallest capacity satisfying the selected limit.
 
+## Interpreting shortages
+
+Compare shortage risk on a busy day with the share of shortages that occur on busy days. The latter uses Bayes’ rule, multiplying the busy-day probability by its shortage risk and dividing by overall shortage risk. The two scenario risks describe hypothetical days even when one has zero weight. Mean beds short on shortage days divides the unconditional mean shortfall by the shortage probability. At 34 beds no shortage is possible, so both conditional results display a dash. The CSV contains the original probability masses for reproducing these calculations.
+
 ## Limits and testing
 
 One snapshot ignores within-day peaks, staff availability, different bed types, transfer constraints and dependence beyond the two scenarios. This is a teaching example without operational validation.

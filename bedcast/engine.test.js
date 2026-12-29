@@ -37,3 +37,19 @@ test('default mean below capacity can hide substantial shortage risk',()=>{
   assert.equal(r.overflow.toFixed(3),'0.239');
   assert.equal(run(34,0,1,.05).shortfall,0);
 });
+test('conditional severity and busy share reconcile with scenario tails',()=>{
+  for(const mix of [0,.2,.75,1])for(const cap of [12,26,29,33]){
+    const r=run(cap,.1,mix,.05);
+    close(r.ordinaryRisk*(1-mix)+r.busyRisk*mix,r.overflow);
+    close(r.busyShare,mix*r.busyRisk/r.overflow);
+    close(r.severity*r.overflow,r.shortfall);
+    assert.ok(r.severity>=1&&r.severity<=34-cap+1e-10);
+    if(mix===0||mix===1)close(r.busyShare,mix);
+  }
+});
+test('a full-capacity ward has no conditional shortage statistics',()=>{
+  const r=run(34,0,.2,.05);
+  assert.equal(r.severity,null);
+  assert.equal(r.busyShare,null);
+  assert.equal(r.busyRisk,0);
+});

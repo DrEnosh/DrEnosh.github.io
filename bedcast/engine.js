@@ -34,7 +34,12 @@ const BedCast=(()=>{
     const normal=distribution(inputs(delay,0));
     const busy=distribution(inputs(Math.min(1,delay+.35),.45));
     const p=normal.map((q,i)=>q*(1-stress)+busy[i]*stress);
-    return {p,normal,busy,...summarize(p,capacity,risk)};
+    const totals=summarize(p,capacity,risk);
+    const ordinaryRisk=summarize(normal,capacity,risk).overflow;
+    const busyRisk=summarize(busy,capacity,risk).overflow;
+    const busyShare=totals.overflow?stress*busyRisk/totals.overflow:null;
+    const severity=totals.overflow?totals.shortfall/totals.overflow:null;
+    return {p,normal,busy,...totals,ordinaryRisk,busyRisk,busyShare,severity};
   }
   return {fixed,inputs,distribution,summarize,run};
 })();
