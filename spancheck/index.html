@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpanCheck · Extraction evaluation</title><link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body><header><strong>〔 〕 SpanCheck</strong><button id="reset">Reset</button><button id="save">Export CSV</button></header>
+<main><small>AI EVALUATION &nbsp; / &nbsp; CLINICAL INFORMATICS</small>
+<h1>How close is a match?</h1>
+<p>Score phrases extracted from a fictional booking note. Edit a prediction or relax the matching rule to see which errors disappear.</p>
+<div class="settings">
+<label>Example<select id="example"></select></label>
+<label for="limit">Minimum overlap <output id="pct"></output><input id="limit" type="range" min="10" max="100" step="10" value="100"></label>
+<label>Category rule<select id="rule"><option value="typed">Same category</option><option value="any">Ignore category</option></select></label>
+</div>
+<div class="stats" role="status" id="stats"></div>
+<div class="grid">
+<section><h2>Inspect the note</h2>
+<p>Reference</p><div id="gold" class="sentence"></div>
+<p>Selected prediction</p><div id="preview" class="sentence"></div>
+<label>Edit prediction<select id="pick"></select></label>
+<div class="bounds"><label>First word<select id="start"></select></label><label>Last word<select id="end"></select></label></div>
+<label>Predicted category<select id="type"></select></label>
+<button id="undo">Restore prediction</button></section>
+<section><h2>Pairing audit</h2><p>Each reference can be credited once. Select a prediction to inspect it.</p>
+<div id="audit"></div><h3>Unmatched references</h3><p id="missed"></p>
+</section></div>
+<details><summary>Scoring and limitations</summary>
+<p>Overlap divides shared words by words in the union, using positions in the sentence. At 100%, both boundaries must match. The search maximizes the number of eligible pairs, then their combined overlap.</p>
+<p>Precision is the share of predictions matched. Recall is the share of references matched. F1 is their harmonic mean. Scores apply to the current example only. These hand-built cases illustrate evaluation choices and provide no evidence about a deployed model.</p></details>
+</main><footer>Offline · Synthetic text only<a href="https://github.com/DrEnosh/DrEnosh.github.io/tree/main/spancheck">Source and tests ↗</a></footer></body></html>

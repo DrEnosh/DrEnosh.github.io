@@ -10,6 +10,7 @@ I build interactive experiments in healthcare operations, medical imaging and AI
 
 | Project | Experiment | Source and tests |
 | --- | --- | --- |
+| [SpanCheck](https://drenosh.github.io/spancheck/) | Audit extracted phrases under strict and overlapping span matches. | [Entity scoring](spancheck/) |
 | [NoteScope](https://drenosh.github.io/notescope/) | Compare search rankings against labeled synthetic handoff notes. | [Retrieval evaluation](notescope/) |
 | [RecordLink](https://drenosh.github.io/recordlink/) | Review ambiguous patient matches and inspect false links. | [Record linkage](recordlink/) |
 | [LagWatch](https://drenosh.github.io/lagwatch/) | Detect slowdowns in a hospital data feed and compare alerts with known incident times. | [CUSUM monitoring](lagwatch/) |
